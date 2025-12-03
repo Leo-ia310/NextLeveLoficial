@@ -309,12 +309,12 @@ export const translations = {
       titleAccent: 'nuestros clientes',
       items: [
         {
-          name: 'María González',
-          company: 'Tech Solutions SA',
+          name: 'You 1st Realty',
+          company: 'Company',
           role: 'CEO',
-          website: 'https://techsolutions.com',
-          photo: 'https://randomuser.me/api/portraits/women/44.jpg',
-          quote: 'Next Level transformó completamente nuestra estrategia de marketing. Aumentamos nuestras ventas un 150% en 6 meses. Su equipo es excepcional.',
+          website: 'https://www.you1stunity.com/',
+          photo: 'https://s3-media0.fl.yelpcdn.com/bphoto/FFMWysZuNUa1kAPZ0iPk6Q/348s.jpg',
+          quote: 'Next Level transformó completamente nuestra estrategia de marketing. Aumentamos nuestras ventas en 6 meses. Su equipo es excepcional.',
           category: 'marketing',
         },
         {
