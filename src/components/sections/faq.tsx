@@ -10,6 +10,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Slot } from "@radix-ui/react-slot";
 
 export const FAQSection = () => {
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
@@ -23,6 +24,8 @@ export const FAQSection = () => {
       ref={ref}
     >
       <div className={`mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28 transition-all duration-[1500ms] ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        
+        {/* H2 correcto */}
         <div className="mb-10 text-center lg:mb-12">
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
             {t.faq.title} <span className="text-white/70">{t.faq.titleAccent}</span>
@@ -30,6 +33,7 @@ export const FAQSection = () => {
           <div className="mx-auto mt-3 h-[2px] w-20 bg-white/70 sm:w-24 lg:w-32"></div>
         </div>
 
+        {/* Acordeón sin H3 */}
         <div className="mx-auto max-w-3xl">
           <Accordion type="single" collapsible className="w-full">
             {t.faq.general.map((item, index) => (
@@ -38,9 +42,12 @@ export const FAQSection = () => {
                 value={`item-${index}`}
                 className="border-b border-[#009299]/30"
               >
-                <AccordionTrigger className="text-left text-base font-semibold text-white hover:text-[#009299] hover:no-underline">
-                  {item.question}
+                <AccordionTrigger asChild>
+                  <button className="text-left text-base font-semibold text-white hover:text-[#009299] hover:no-underline w-full py-3">
+                    {item.question}
+                  </button>
                 </AccordionTrigger>
+
                 <AccordionContent className="text-[15px] leading-relaxed text-white/85">
                   {item.answer}
                 </AccordionContent>
@@ -54,3 +61,4 @@ export const FAQSection = () => {
 };
 
 export default FAQSection;
+
