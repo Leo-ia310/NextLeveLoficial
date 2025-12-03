@@ -7,52 +7,44 @@ import { LanguageProvider } from "@/contexts/language-context";
 import { Analytics } from "@vercel/analytics/react";
 
 export const metadata: Metadata = {
-  title: "Next Level Business Consulting | Marketing, Finanzas y Contabilidad",
-  description: "Consultoría empresarial líder en Estados Unidos especializada en marketing digital, asesoría financiera y contabilidad. Más de 100 clientes satisfechos con soluciones integrales para el crecimiento empresarial.",
+  title: "Next Level Business Co – Digital Solutions for Scalable Growth",
+  description: "Professional digital services that help businesses grow, automate, and expand strategically.",
   keywords: [
-    "consultoría empresarial",
-    "marketing digital",
-    "asesoría financiera",
-    "Next Level",
-    "consultoría Latinoamerica",
-    "contabilidad empresarial",
-    "estrategia de marketing",
-    "finanzas corporativas",
-    "consultoría integral",
-    "crecimiento empresarial"
+    "business consulting",
+    "digital marketing",
+    "financial advisory",
+    "accounting services",
+    "corporate finance",
+    "marketing strategy",
+    "business growth consulting",
+    "professional accounting",
+    "integrated business solutions",
+    "US consulting firm"
   ],
   authors: [{ name: "Next Level Business Consulting" }],
   creator: "Next Level Business Consulting",
   publisher: "Next Level Business Consulting",
-  metadataBase: new URL("https://www.nextlevelbusiness.com"),
+  metadataBase: new URL("https://www.nextlevelbusinessco.com"),
   alternates: {
-    canonical: "/",
+    canonical: "https://www.nextlevelbusinessco.com",
     languages: {
-      'es-AR': '/',
-      'en-US': '/',
-    },
+      "x-default": "https://www.nextlevelbusinessco.com"
+    }
   },
   openGraph: {
     type: "website",
-    locale: "es_AR",
-    url: "https://www.nextlevelbusiness.com",
-    title: "Next Level Business Consulting | Marketing, Finanzas y Contabilidad",
-    description: "Consultoría empresarial líder en Estados unidos especializada en marketing digital, asesoría financiera y contabilidad. Más de 100 clientes satisfechos.",
+    locale: "en_US",
+    url: "https://www.nextlevelbusinessco.com",
+    title: "Digital Growth & Automation Services – Next Level Business Co",
+    description: "Scalable digital solutions designed to enhance growth, branding, and performance for modern businesses.",
     siteName: "Next Level Business Consulting",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Next Level Business Consulting - Consultoría Empresarial",
-      },
-    ],
+    images: "/Logo.jpg",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Next Level Business Consulting",
-    description: "Consultoría empresarial líder especializada en marketing, finanzas y contabilidad. Soluciones integrales para empresas.",
-    images: ["/og-image.jpg"],
+    title: "Next Level Business Co – Digital Solutions",
+    description: "Smart, effective tools for business growth and optimization.",
+    images: "/Logo.jpg",
   },
   robots: {
     index: true,
@@ -66,29 +58,30 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    // Agrega aquí tus códigos de verificación cuando los tengas:
-    // google: "tu-codigo-de-google",
-    // yandex: "tu-codigo-de-yandex",
-    // bing: "tu-codigo-de-bin",
+    // Add your verification codes here when available:
+    // google: "your-google-code",
+    // yandex: "your-yandex-code",
+    // bing: "your-bing-code",
   },
 };
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": "https://www.nextlevelbusinessco.com",
   "name": "Next Level Business Consulting",
-  "description": "Consultoría empresarial especializada en marketing digital, asesoría financiera y contabilidad",
-  "url": "https://www.nextlevelbusiness.com",
-  "logo": "https://www.nextlevelbusiness.com/logo.png",
-  "image": "https://www.nextlevelbusiness.com/og-image.jpg",
+  "description": "Professional digital services for business growth, automation, and online expansion.",
+  "url": "https://www.nextlevelbusinessco.com",
+  "logo": "/logo.jpg",
+  "image": "/Logo.jpg",
   "address": {
     "@type": "PostalAddress",
-    "addressCountry": "CO",
+    "addressCountry": "US",
     "addressLocality": "United States"
   },
   "sameAs": [
-    "https://www.instagram.com/nextlevelbusiness",
-    "https://www.linkedin.com/company/nextlevelbusiness"
+    "https://www.instagram.com/nextlevelbusinessco/",
+    "https://www.linkedin.com/company/next-level-business-consulting-llc/"
   ],
   "aggregateRating": {
     "@type": "AggregateRating",
@@ -104,13 +97,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://slelguoygbfzlpylpxfs.supabase.co" />
         <link rel="dns-prefetch" href="https://slelguoygbfzlpylpxfs.supabase.co" />
         <meta name="theme-color" content="#041b45" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
