@@ -4,6 +4,7 @@ import VisualEditsMessenger from "../visual-edits/VisualEditsMessenger";
 import ErrorReporter from "@/components/ErrorReporter";
 import Script from "next/script";
 import { LanguageProvider } from "@/contexts/language-context";
+import { Analytics } from "@vercel/analytics/react";
 
 export const metadata: Metadata = {
   title: "Next Level Business Consulting | Marketing, Finanzas y Contabilidad",
@@ -133,6 +134,7 @@ export default function RootLayout({
           </div>
         </LanguageProvider>
         <VisualEditsMessenger />
+        <Analytics/>
       </body>
     </html>
   );
