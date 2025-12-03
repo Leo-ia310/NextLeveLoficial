@@ -1,16 +1,24 @@
 "use client";
 
-import React from 'react';
+import React from "react";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
-import { useLanguage } from '@/contexts/language-context';
-import { translations } from '@/lib/translations';
+import { useLanguage } from "@/contexts/language-context";
+import { translations } from "@/lib/translations";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Slot } from "@radix-ui/react-slot";
+
+// Trigger personalizado sin H3 y sin asChild
+const CustomAccordionTrigger = ({ children }) => (
+  <AccordionTrigger className="!p-0 !m-0 w-full text-left">
+    <span className="block w-full py-3 text-base font-semibold text-white hover:text-[#009299]">
+      {children}
+    </span>
+  </AccordionTrigger>
+);
 
 export const FAQSection = () => {
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
@@ -18,35 +26,39 @@ export const FAQSection = () => {
   const t = translations[language];
 
   return (
-    <section 
-      id="faq" 
+    <section
+      id="faq"
       className="scroll-mt-28 bg-[#041b45] text-white"
       ref={ref}
     >
-      <div className={`mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28 transition-all duration-[1500ms] ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-        
-        {/* H2 correcto */}
+      <div
+        className={`mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28 transition-all duration-[1500ms] ease-out ${
+          isVisible
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 translate-y-10"
+        }`}
+      >
+        {/* Encabezado SEO: H2 válido */}
         <div className="mb-10 text-center lg:mb-12">
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-            {t.faq.title} <span className="text-white/70">{t.faq.titleAccent}</span>
+            {t.faq.title}{" "}
+            <span className="text-white/70">{t.faq.titleAccent}</span>
           </h2>
           <div className="mx-auto mt-3 h-[2px] w-20 bg-white/70 sm:w-24 lg:w-32"></div>
         </div>
 
-        {/* Acordeón sin H3 */}
+        {/* Acordeón accesible y sin encabezados H3 */}
         <div className="mx-auto max-w-3xl">
           <Accordion type="single" collapsible className="w-full">
             {t.faq.general.map((item, index) => (
-              <AccordionItem 
-                key={index} 
+              <AccordionItem
+                key={index}
                 value={`item-${index}`}
                 className="border-b border-[#009299]/30"
               >
-                <AccordionTrigger asChild>
-                  <button className="text-left text-base font-semibold text-white hover:text-[#009299] hover:no-underline w-full py-3">
-                    {item.question}
-                  </button>
-                </AccordionTrigger>
+                <CustomAccordionTrigger>
+                  {item.question}
+                </CustomAccordionTrigger>
 
                 <AccordionContent className="text-[15px] leading-relaxed text-white/85">
                   {item.answer}
@@ -61,4 +73,3 @@ export const FAQSection = () => {
 };
 
 export default FAQSection;
-
