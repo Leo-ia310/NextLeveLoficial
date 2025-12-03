@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     // Agrega aquí tus códigos de verificación cuando los tengas:
     // google: "tu-codigo-de-google",
     // yandex: "tu-codigo-de-yandex",
-    // bing: "tu-codigo-de-bing",
+    // bing: "tu-codigo-de-bin",
   },
 };
 
