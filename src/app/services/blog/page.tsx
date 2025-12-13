@@ -566,7 +566,7 @@ export default function BlogPage() {
                     </div>
                   </div>
                   <Button asChild className="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white rounded-2xl px-8 py-6 text-lg font-semibold shadow-lg hover:shadow-teal-500/50 transition-all duration-300">
-                    <Link href={`/blog/${post.slug}`} className="flex items-center gap-2">
+                    <Link href={`/blog/${featuredPost.slug}`} className="flex items-center gap-2">
                       {t.blog.readMore}
                       <ArrowRight className="h-5 w-5" />
                     </Link>
