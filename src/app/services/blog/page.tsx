@@ -246,6 +246,9 @@ export default function BlogPage() {
     videoId: string;
     title: string;
     published: string;
+    description: string;
+    thumbnail: string;
+    isShort?: boolean;
   }>>([]);
   const [loadingVideos, setLoadingVideos] = useState(true);
 
@@ -259,7 +262,14 @@ export default function BlogPage() {
         const data = await response.json();
         
         if (data.videos) {
-          setYoutubeVideos(data.videos);
+          // Detectar shorts basado en keywords en título o descripción
+          const videosWithShortDetection = data.videos.map((video: any) => ({
+            ...video,
+            isShort: video.title.toLowerCase().includes('#shorts') || 
+                     video.title.toLowerCase().includes('#short') ||
+                     video.description.toLowerCase().includes('#shorts')
+          }));
+          setYoutubeVideos(videosWithShortDetection);
         }
       } catch (error) {
         console.error('Error fetching YouTube videos:', error);
@@ -364,9 +374,13 @@ export default function BlogPage() {
                   <Card 
                     key={video.videoId} 
                     style={{ animationDelay: `${index * 100}ms` }}
-                    className="overflow-hidden hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 rounded-2xl bg-blue-900/40 backdrop-blur-sm border-2 border-blue-800/50 hover:border-teal-500/50 animate-fade-in"
+                    className={`overflow-hidden hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 rounded-2xl bg-blue-900/40 backdrop-blur-sm border-2 border-blue-800/50 hover:border-teal-500/50 animate-fade-in ${
+                      video.isShort ? 'md:col-span-1' : ''
+                    }`}
                   >
-                    <div className="relative h-56 overflow-hidden rounded-t-2xl group">
+                    <div className={`relative overflow-hidden rounded-t-2xl group ${
+                      video.isShort ? 'h-[500px] max-w-[280px] mx-auto' : 'h-56'
+                    }`}>
                       <iframe
                         className="w-full h-full transform group-hover:scale-105 transition-transform duration-500"
                         src={`https://www.youtube.com/embed/${video.videoId}`}
@@ -374,13 +388,34 @@ export default function BlogPage() {
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
                       />
+                      {video.isShort && (
+                        <Badge className="absolute top-4 right-4 bg-red-500/90 text-white px-3 py-1.5 text-xs font-bold shadow-lg">
+                          SHORT
+                        </Badge>
+                      )}
                     </div>
                     <CardHeader className="p-6">
                       <h3 className="text-lg font-serif font-bold line-clamp-2 text-white hover:text-teal-400 transition-colors duration-300">
                         {video.title}
                       </h3>
+                      {video.description && (
+                        <p className="text-sm text-blue-300 line-clamp-2 mt-2 leading-relaxed">
+                          {video.description}
+                        </p>
+                      )}
                     </CardHeader>
-                    <CardFooter className="flex items-center justify-between px-6 pb-6 pt-0">
+                    <CardContent className="px-6 pb-4">
+                      <Button 
+                        asChild 
+                        className="w-full bg-red-600 hover:bg-red-700 text-white rounded-full px-4 py-2 shadow-lg hover:shadow-red-500/50 transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2"
+                      >
+                        <Link href={`https://www.youtube.com/watch?v=${video.videoId}`} target="_blank" rel="noopener noreferrer">
+                          <Play className="h-4 w-4" />
+                          {language === 'es' ? 'Ver en YouTube' : 'Watch on YouTube'}
+                        </Link>
+                      </Button>
+                    </CardContent>
+                    <CardFooter className="flex items-center justify-between px-6 pb-6 pt-0 border-t border-blue-800/50 mt-2">
                       <div className="flex items-center gap-2 text-sm text-blue-300">
                         <Calendar className="h-4 w-4" />
                         {new Date(video.published).toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US', {

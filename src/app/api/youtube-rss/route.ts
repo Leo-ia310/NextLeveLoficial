@@ -22,9 +22,11 @@ export async function GET(request: NextRequest) {
       videoId: string;
       title: string;
       published: string;
+      description: string;
+      thumbnail: string;
     }> = [];
     
-    // Usar regex para extraer videoId, title y published
+    // Usar regex para extraer videoId, title, published, description y thumbnail
     const entryRegex = /<entry>(.*?)<\/entry>/gs;
     const entries = xmlText.match(entryRegex);
     
@@ -33,12 +35,16 @@ export async function GET(request: NextRequest) {
         const videoIdMatch = entry.match(/<yt:videoId>(.*?)<\/yt:videoId>/);
         const titleMatch = entry.match(/<title>(.*?)<\/title>/);
         const publishedMatch = entry.match(/<published>(.*?)<\/published>/);
+        const descriptionMatch = entry.match(/<media:description>(.*?)<\/media:description>/);
+        const thumbnailMatch = entry.match(/<media:thumbnail url="(.*?)"/);
         
         if (videoIdMatch && titleMatch && publishedMatch) {
           videos.push({
             videoId: videoIdMatch[1],
             title: titleMatch[1],
             published: publishedMatch[1],
+            description: descriptionMatch ? descriptionMatch[1] : '',
+            thumbnail: thumbnailMatch ? thumbnailMatch[1] : `https://i.ytimg.com/vi/${videoIdMatch[1]}/hqdefault.jpg`,
           });
         }
       }
