@@ -388,11 +388,6 @@ export default function BlogPage() {
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
                       />
-                      {video.isShort && (
-                        <Badge className="absolute top-4 right-4 bg-red-500/90 text-white px-3 py-1.5 text-xs font-bold shadow-lg">
-                          SHORT
-                        </Badge>
-                      )}
                     </div>
                     <CardHeader className="p-6">
                       <h3 className="text-lg font-serif font-bold line-clamp-2 text-white hover:text-teal-400 transition-colors duration-300">
@@ -404,18 +399,7 @@ export default function BlogPage() {
                         </p>
                       )}
                     </CardHeader>
-                    <CardContent className="px-6 pb-4">
-                      <Button 
-                        asChild 
-                        className="w-full bg-red-600 hover:bg-red-700 text-white rounded-full px-4 py-2 shadow-lg hover:shadow-red-500/50 transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2"
-                      >
-                        <Link href={`https://www.youtube.com/watch?v=${video.videoId}`} target="_blank" rel="noopener noreferrer">
-                          <Play className="h-4 w-4" />
-                          {language === 'es' ? 'Ver en YouTube' : 'Watch on YouTube'}
-                        </Link>
-                      </Button>
-                    </CardContent>
-                    <CardFooter className="flex items-center justify-between px-6 pb-6 pt-0 border-t border-blue-800/50 mt-2">
+                    <CardFooter className="flex items-center justify-between px-6 pb-6 pt-4 border-t border-blue-800/50">
                       <div className="flex items-center gap-2 text-sm text-blue-300">
                         <Calendar className="h-4 w-4" />
                         {new Date(video.published).toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US', {
