@@ -5,7 +5,6 @@ import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { useEffect, useState } from "react";
 import { useLanguage } from '@/contexts/language-context';
 import { translations } from '@/lib/translations';
-import { TrendingUp, Users, Award, Zap } from 'lucide-react';
 
 type StatCardProps = {
   srLabel: string;
@@ -60,27 +59,24 @@ const StatCard = ({
   }, [isVisible, number, progressPercentage]);
 
   return (
-    <article className="group relative overflow-hidden bg-gradient-to-br from-[#009299]/20 to-[#009299]/5 p-8 transition-all duration-500 hover:from-[#009299]/30 hover:to-[#009299]/10 hover:translate-y-[-4px]">
-      <div className="absolute top-0 right-0 w-32 h-32 bg-[#009299]/10 blur-3xl rounded-full transition-all duration-500 group-hover:w-40 group-hover:h-40" />
-      
+    <article className="group flex-1 rounded-2xl border border-[#009299]/30 bg-[#009299]/10 p-4 text-center backdrop-blur-sm transition hover:-translate-y-1 hover:border-[#009299]/60 hover:bg-[#009299]/15 hover:shadow-[0_0_24px_rgba(0,146,153,0.2)] md:text-left">
       <h3 className="sr-only">{srLabel}</h3>
-      <div className="relative">
-        <div className="flex items-baseline gap-2 mb-4">
-          <span className="text-7xl font-light text-white tracking-tight" aria-label={`${displayNumber}${suffix}`}>
+      <div>
+        <div className="flex items-baseline justify-center gap-1 sm:justify-start">
+          <span className="text-4xl font-extrabold leading-none tracking-tight sm:text-5xl lg:text-6xl" aria-label={`${displayNumber}${suffix}`}>
             {displayNumber}
           </span>
-          <span className="text-5xl font-light text-[#009299]" aria-hidden="true">{suffix}</span>
+          <span className="text-4xl font-extrabold leading-none tracking-tight sm:text-5xl lg:text-6xl opacity-80" aria-hidden="true">{suffix}</span>
         </div>
-        
-        <div className="h-1 w-full bg-white/10 mb-4 overflow-hidden" role="progressbar" aria-valuenow={displayProgress} aria-valuemin={0} aria-valuemax={100}>
+        <div className="mx-auto mt-2 h-[2px] w-full bg-white/10 sm:mx-0" role="progressbar" aria-valuenow={displayProgress} aria-valuemin={0} aria-valuemax={100} aria-label={`Progreso: ${displayProgress}%`}>
           <div
-            className="h-full bg-gradient-to-r from-[#009299] to-[#00b8c1] transition-all duration-1000 ease-out"
+            className="h-[2px] bg-[#009299] transition-[width] duration-300"
             style={{ width: `${displayProgress}%` }}
-          />
+          ></div>
         </div>
-        
-        <p className="text-lg font-medium text-white mb-1">{label}</p>
-        <p className="text-sm text-white/60 font-light">{subLabel}</p>
+        <p className="mt-2 text-sm opacity-90 sm:text-[15px]">{label}</p>
+        <p className="text-xs opacity-70 sm:text-sm">{subLabel}</p>
+        <div className="mx-auto mt-3 h-[1px] w-full origin-left scale-x-0 bg-[#009299]/60 transition-transform duration-300 group-hover:scale-x-100 md:mx-0" aria-hidden="true"></div>
       </div>
     </article>
   );
@@ -110,103 +106,44 @@ const AboutUsSection = () => {
     },
   ];
 
-  const features = [
-    { icon: TrendingUp, text: language === 'es' ? 'Crecimiento Sostenible' : 'Sustainable Growth' },
-    { icon: Users, text: language === 'es' ? 'Equipo Experto' : 'Expert Team' },
-    { icon: Award, text: language === 'es' ? 'Excelencia Comprobada' : 'Proven Excellence' },
-    { icon: Zap, text: language === 'es' ? 'Resultados Rápidos' : 'Fast Results' },
-  ];
-
   return (
     <section 
       id="nosotros" 
-      className="relative scroll-mt-28 bg-[#041b45] text-white overflow-hidden"
+      className="relative scroll-mt-28 bg-[#041b45] text-white"
       ref={ref}
       aria-labelledby="nosotros-title"
     >
-      {/* Diagonal Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-0 left-1/4 w-px h-full bg-[#009299] transform -skew-x-12" />
-        <div className="absolute top-0 left-1/2 w-px h-full bg-[#009299] transform -skew-x-12" />
-        <div className="absolute top-0 left-3/4 w-px h-full bg-[#009299] transform -skew-x-12" />
-      </div>
-
-      <div className="relative mx-auto max-w-7xl px-6 py-20 lg:py-32">
-        
-        {/* Header Section */}
-        <div className={`text-center mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <div className="inline-flex items-center gap-3 mb-6 px-6 py-2 border border-[#009299]/30 bg-[#009299]/10">
-            <div className="w-2 h-2 bg-[#009299] animate-pulse" />
-            <span className="text-[#009299] font-medium tracking-[0.3em] text-xs uppercase">
-              {language === 'es' ? 'Quiénes Somos' : 'About Us'}
-            </span>
+      <div className={`relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 py-12 sm:gap-10 sm:px-6 sm:py-16 md:grid-cols-12 md:gap-12 lg:max-w-7xl lg:px-8 md:py-24 transition-all duration-[1500ms] ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <div className="order-1 md:order-2 md:col-span-6">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl border border-[#009299]/30 md:aspect-[4/3] md:max-w-none">
+            <Image
+              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/DSC00174_V2-1763494790286.jpg"
+              alt="Reunión de consultoría empresarial Next Level - Equipo profesional trabajando en estrategias"
+              fill
+              className="object-cover"
+              loading="lazy"
+              sizes="(max-width: 768px) 448px, (max-width: 1024px) 50vw, 600px"
+              quality={85}
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#041b45]/40 via-transparent to-[#009299]/20"></div>
           </div>
-          
+        </div>
+        <div className="order-2 text-center md:order-1 md:col-span-6 md:text-left">
           <h2
             id="nosotros-title"
-            className="text-5xl lg:text-7xl font-light tracking-wide mb-6"
+            className="mx-auto mt-4 max-w-xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:mx-0 lg:text-5xl"
           >
-            {t.about.title} <span className="font-bold text-[#009299] block mt-2">{t.about.titleAccent}</span>
+            {t.about.title} <span className="text-[#009299]">{t.about.titleAccent}</span>
           </h2>
-          
-          <div className="w-24 h-px bg-gradient-to-r from-transparent via-[#009299] to-transparent mx-auto mb-8" />
-        </div>
-
-        {/* Content Grid */}
-        <div className={`grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-20 transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}>
-          
-          {/* Image with Geometric Frame */}
-          <div className="relative group">
-            <div className="absolute -inset-4 border-2 border-[#009299]/30 transition-all duration-500 group-hover:border-[#009299]" />
-            <div className="absolute -inset-8 border border-[#009299]/10 transition-all duration-700 group-hover:border-[#009299]/30" />
-            
-            <div className="relative aspect-[4/3] overflow-hidden">
-              <Image
-                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/DSC00174_V2-1763494790286.jpg"
-                alt="Reunión de consultoría empresarial Next Level"
-                fill
-                className="object-cover grayscale hover:grayscale-0 transition-all duration-700"
-                loading="lazy"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                quality={90}
-              />
-            </div>
-            
-            {/* Floating Badge */}
-            <div className="absolute -bottom-6 -right-6 bg-[#009299] p-6 transition-transform duration-500 group-hover:scale-110">
-              <div className="text-center">
-                <p className="text-4xl font-bold text-white">15+</p>
-                <p className="text-xs text-white/80 tracking-wider uppercase">{language === 'es' ? 'Años' : 'Years'}</p>
-              </div>
-            </div>
+          <span className="mx-auto mt-4 block h-[2px] w-20 origin-left bg-[#009299] sm:w-24 md:mx-0" aria-hidden="true"></span>
+          <p className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-white/85 sm:text-base md:mx-0">
+            {t.about.description}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            {statsData.map((stat) => (
+              <StatCard key={stat.label} {...stat} isVisible={isVisible} />
+            ))}
           </div>
-
-          {/* Text Content */}
-          <div className="space-y-8">
-            <p className="text-xl lg:text-2xl font-light leading-relaxed text-white/90">
-              {t.about.description}
-            </p>
-
-            {/* Feature Pills */}
-            <div className="grid grid-cols-2 gap-4">
-              {features.map((feature, index) => (
-                <div 
-                  key={index}
-                  className="flex items-center gap-3 p-4 border border-[#009299]/20 bg-[#009299]/5 hover:bg-[#009299]/10 hover:border-[#009299]/40 transition-all duration-300 group"
-                >
-                  <feature.icon className="w-5 h-5 text-[#009299] group-hover:scale-110 transition-transform" />
-                  <span className="text-sm font-medium">{feature.text}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Stats Grid */}
-        <div className={`grid md:grid-cols-2 gap-6 transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          {statsData.map((stat) => (
-            <StatCard key={stat.label} {...stat} isVisible={isVisible} />
-          ))}
         </div>
       </div>
     </section>
