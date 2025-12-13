@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
@@ -240,17 +240,53 @@ export default function BlogPage() {
   const categories = t.blog.categories;
   const posts = t.blog.posts;
   const [selectedCategory, setSelectedCategory] = useState<Category>('todos');
+  
+  // New state for YouTube videos
+  const [youtubeVideos, setYoutubeVideos] = useState<Array<{
+    videoId: string;
+    title: string;
+    published: string;
+  }>>([]);
+  const [loadingVideos, setLoadingVideos] = useState(true);
+
+  // Fetch YouTube videos from RSS
+  useEffect(() => {
+    const fetchYouTubeVideos = async () => {
+      try {
+        setLoadingVideos(true);
+        const channelId = 'MI_CHANNEL_ID';
+        const response = await fetch(`/api/youtube-rss?channelId=${channelId}`);
+        const data = await response.json();
+        
+        if (data.videos) {
+          setYoutubeVideos(data.videos);
+        }
+      } catch (error) {
+        console.error('Error fetching YouTube videos:', error);
+      } finally {
+        setLoadingVideos(false);
+      }
+    };
+
+    fetchYouTubeVideos();
+  }, []);
 
   const filteredPosts = selectedCategory === 'todos'
     ? posts
     : posts.filter((post: Post) => post.category === selectedCategory);
 
-  const featuredPost = posts.find((post: Post) => post.category === 'finanzas'); // Ejemplo: el primer post de finanzas como destacado
+  const featuredPost = posts.find((post: Post) => post.category === 'finanzas');
+
+  const getYouTubeVideoId = (url: string): string | null => {
+    const regex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+    const match = url.match(regex);
+    return match ? match[1] : null;
+  };
 
   return (
   <>
     <Header />
-    <div className="min-h-screen bg-blue-950 -mt-20 pt-20"> {/* Agregado pt-20 para padding top */}
+    <div className="min-h-screen bg-blue-950 -mt-20 pt-20">
       {/* Hero Section */}
       <section className="container mx-auto px-4 pt-20 pb-12 mt-8">
         <div className="text-center space-y-4 mb-12">
@@ -296,6 +332,58 @@ export default function BlogPage() {
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               />
             </div>
+          </div>
+        )}
+
+        {/* Últimos videos de YouTube Section */}
+        {selectedCategory === "todos" && (
+          <div className="mb-12">
+            <h2 className="text-3xl font-serif font-bold text-white mb-6">
+              {language === 'es' ? 'Últimos videos de YouTube' : 'Latest YouTube Videos'}
+            </h2>
+            
+            {loadingVideos ? (
+              <div className="text-center py-8">
+                <p className="text-blue-200">{language === 'es' ? 'Cargando videos...' : 'Loading videos...'}</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {youtubeVideos.map((video) => (
+                  <Card key={video.videoId} className="overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1 rounded-lg bg-blue-900/50 border border-blue-800">
+                    <div className="relative h-48 overflow-hidden rounded-t-lg">
+                      <iframe
+                        className="w-full h-full rounded-t-lg"
+                        src={`https://www.youtube.com/embed/${video.videoId}`}
+                        title={video.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                    <CardHeader>
+                      <h3 className="text-lg font-serif font-bold line-clamp-2 text-white">
+                        {video.title}
+                      </h3>
+                    </CardHeader>
+                    <CardFooter className="flex items-center justify-between pt-4 border-t border-blue-800">
+                      <div className="flex items-center gap-1 text-xs text-blue-300">
+                        <Calendar className="h-3 w-3" />
+                        {new Date(video.published).toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US', {
+                          year: 'numeric',
+                          month: 'short',
+                          day: 'numeric'
+                        })}
+                      </div>
+                    </CardFooter>
+                  </Card>
+                ))}
+              </div>
+            )}
+            
+            {!loadingVideos && youtubeVideos.length === 0 && (
+              <div className="text-center py-8">
+                <p className="text-blue-200">{language === 'es' ? 'No hay videos disponibles' : 'No videos available'}</p>
+              </div>
+            )}
           </div>
         )}
 
@@ -493,12 +581,5 @@ export default function BlogPage() {
     </div>
     <Footer />
   </>
-);
-
-// Función helper para extraer el ID del video de YouTube desde una URL completa
-function getYouTubeVideoId(url: string): string | null {
-  const regex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
-  const match = url.match(regex);
-  return match ? match[1] : null;
-}
+  );
 }
