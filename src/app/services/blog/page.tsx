@@ -313,10 +313,10 @@ export default function BlogPage() {
 
       {/* Hero Section - Magazine style */}
       <section className="container mx-auto px-4 pt-32 pb-12 relative z-10">
-        <div className={`max-w-4xl transition-all duration-1000 transform ${
+        <div className={`max-w-4xl mx-auto text-center transition-all duration-1000 transform ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}>
-          <div className="flex items-center gap-3 mb-6">
+          <div className="flex items-center justify-center gap-3 mb-6">
             <Sparkles className="h-6 w-6 text-teal-400 animate-pulse" />
             <Badge variant="secondary" className="bg-gradient-to-r from-teal-500 to-teal-600 text-white px-4 py-2 text-sm font-semibold">
               {t.blog.badge}
@@ -325,13 +325,13 @@ export default function BlogPage() {
           <h1 className="text-6xl md:text-8xl font-serif font-black tracking-tight text-white leading-[0.9] mb-8 bg-clip-text">
             {t.blog.title}
           </h1>
-          <p className="text-2xl md:text-3xl text-blue-200 font-light leading-relaxed max-w-2xl">
+          <p className="text-2xl md:text-3xl text-blue-200 font-light leading-relaxed mx-auto">
             {t.blog.description}
           </p>
         </div>
 
         {/* Floating category pills */}
-        <div className={`flex flex-wrap gap-3 mt-12 transition-all duration-1000 delay-200 transform ${
+        <div className={`flex flex-wrap justify-center gap-3 mt-12 transition-all duration-1000 delay-200 transform ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}>
           {categories.map((category: CategoryItem, index: number) => (
@@ -457,7 +457,7 @@ export default function BlogPage() {
 
       {/* YouTube Videos - Asymmetric Grid */}
       {selectedCategory === "todos" && (
-        <section className={`container mx-auto px-4 mb-20 relative z-10 transition-all duration-1000 delay-500 transform ${
+        <section className={`container mx-auto px-4 pb-32 relative z-10 transition-all duration-1000 delay-500 transform ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}>
           <div className="flex items-center gap-4 mb-12">
@@ -515,7 +515,7 @@ export default function BlogPage() {
       )}
 
       {/* Blog Posts - Masonry Style Grid */}
-      <section className="container mx-auto px-4 pb-32 relative z-10">
+      <section className="container mx-auto px-4 pb-20 relative z-10">
         <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
           {filteredPosts.map((post: Post, index: number) => (
             <div
