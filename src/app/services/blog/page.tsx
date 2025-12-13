@@ -359,6 +359,65 @@ export default function BlogPage() {
         </div>
       </section>
 
+      {/* YouTube Videos - Asymmetric Grid */}
+      {selectedCategory === "todos" && (
+        <section className={`container mx-auto px-4 mb-20 relative z-10 transition-all duration-1000 delay-300 transform ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}>
+          <div className="flex items-center gap-4 mb-12">
+            <h2 className="text-5xl font-serif font-black text-white">
+              {language === 'es' ? 'Últimos Videos' : 'Latest Videos'}
+            </h2>
+            <div className="h-2 flex-grow bg-gradient-to-r from-teal-500/50 to-transparent rounded-full"></div>
+          </div>
+          
+          {loadingVideos ? (
+            <div className="flex items-center justify-center py-32">
+              <div className="relative">
+                <div className="h-24 w-24 rounded-full border-4 border-teal-500/20 border-t-teal-500 animate-spin"></div>
+                <Sparkles className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 h-8 w-8 text-teal-400 animate-pulse" />
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-[280px]">
+              {youtubeVideos.map((video, index) => {
+                const isLarge = index % 5 === 0;
+                const isTall = index % 7 === 0;
+                return (
+                  <div
+                    key={video.videoId}
+                    style={{ animationDelay: `${index * 100}ms` }}
+                    className={`group relative rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-teal-500/20 transition-all duration-500 hover:scale-[1.02] animate-fade-in ${
+                      isLarge ? 'md:col-span-2 md:row-span-2' : isTall ? 'row-span-2' : ''
+                    } ${video.isShort ? 'max-w-[280px] mx-auto' : ''}`}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-t from-blue-950 via-blue-950/50 to-transparent z-10 opacity-60 group-hover:opacity-80 transition-opacity duration-300"></div>
+                    <div className={`relative w-full h-full ${video.isShort ? 'aspect-[9/16]' : ''}`}>
+                      <iframe
+                        className="w-full h-full object-cover"
+                        src={`https://www.youtube.com/embed/${video.videoId}`}
+                        title={video.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                    <div className="absolute bottom-0 left-0 right-0 p-6 z-20">
+                      <h3 className="text-lg font-bold text-white line-clamp-2 group-hover:text-teal-400 transition-colors duration-300">
+                        {video.title}
+                      </h3>
+                      <div className="flex items-center gap-2 mt-2 text-sm text-blue-200">
+                        <Calendar className="h-4 w-4" />
+                        {new Date(video.published).toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US', { month: 'short', day: 'numeric' })}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Blog Posts - Masonry Style Grid */}
       <section className="container mx-auto px-4 pb-20 relative z-10">
         <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
@@ -460,82 +519,6 @@ export default function BlogPage() {
         )}
       </section>
 
-      {/* Video Hero - Full Width Immersive */}
-      {selectedCategory === "todos" && t.blog.introVideoUrl && (
-        <section className={`container mx-auto px-4 mb-20 relative z-10 transition-all duration-1000 delay-300 transform ${
-          isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-        }`}>
-          <div className="relative w-full h-[60vh] rounded-3xl overflow-hidden shadow-2xl ring-2 ring-teal-500/20">
-            <iframe
-              className="w-full h-full"
-              src={`https://www.youtube.com/embed/${getYouTubeVideoId(t.blog.introVideoUrl)}?controls=1&modestbranding=1&rel=0`}
-              title="Video de Presentación"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        </section>
-      )}
-
-      {/* YouTube Videos - Asymmetric Grid */}
-      {selectedCategory === "todos" && (
-        <section className={`container mx-auto px-4 mb-20 relative z-10 transition-all duration-1000 delay-500 transform ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
-          <div className="flex items-center gap-4 mb-12">
-            <h2 className="text-5xl font-serif font-black text-white">
-              {language === 'es' ? 'Últimos Videos' : 'Latest Videos'}
-            </h2>
-            <div className="h-2 flex-grow bg-gradient-to-r from-teal-500/50 to-transparent rounded-full"></div>
-          </div>
-          
-          {loadingVideos ? (
-            <div className="flex items-center justify-center py-32">
-              <div className="relative">
-                <div className="h-24 w-24 rounded-full border-4 border-teal-500/20 border-t-teal-500 animate-spin"></div>
-                <Sparkles className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 h-8 w-8 text-teal-400 animate-pulse" />
-              </div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-[280px]">
-              {youtubeVideos.map((video, index) => {
-                const isLarge = index % 5 === 0;
-                const isTall = index % 7 === 0;
-                return (
-                  <div
-                    key={video.videoId}
-                    style={{ animationDelay: `${index * 100}ms` }}
-                    className={`group relative rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-teal-500/20 transition-all duration-500 hover:scale-[1.02] animate-fade-in ${
-                      isLarge ? 'md:col-span-2 md:row-span-2' : isTall ? 'row-span-2' : ''
-                    } ${video.isShort ? 'max-w-[280px] mx-auto' : ''}`}
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-t from-blue-950 via-blue-950/50 to-transparent z-10 opacity-60 group-hover:opacity-80 transition-opacity duration-300"></div>
-                    <div className={`relative w-full h-full ${video.isShort ? 'aspect-[9/16]' : ''}`}>
-                      <iframe
-                        className="w-full h-full object-cover"
-                        src={`https://www.youtube.com/embed/${video.videoId}`}
-                        title={video.title}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      />
-                    </div>
-                    <div className="absolute bottom-0 left-0 right-0 p-6 z-20">
-                      <h3 className="text-lg font-bold text-white line-clamp-2 group-hover:text-teal-400 transition-colors duration-300">
-                        {video.title}
-                      </h3>
-                      <div className="flex items-center gap-2 mt-2 text-sm text-blue-200">
-                        <Calendar className="h-4 w-4" />
-                        {new Date(video.published).toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US', { month: 'short', day: 'numeric' })}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </section>
-      )}
-
       {/* Featured Post - Bento Box Style */}
       {selectedCategory === "todos" && featuredPost && (
         <section className="container mx-auto px-4 pb-32 relative z-10">
@@ -583,7 +566,7 @@ export default function BlogPage() {
                     </div>
                   </div>
                   <Button asChild className="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white rounded-2xl px-8 py-6 text-lg font-semibold shadow-lg hover:shadow-teal-500/50 transition-all duration-300">
-                    <Link href={`/blog/${featuredPost.slug}`} className="flex items-center gap-2">
+                    <Link href={`/blog/${post.slug}`} className="flex items-center gap-2">
                       {t.blog.readMore}
                       <ArrowRight className="h-5 w-5" />
                     </Link>
