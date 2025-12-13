@@ -254,7 +254,7 @@ export default function BlogPage() {
     const fetchYouTubeVideos = async () => {
       try {
         setLoadingVideos(true);
-        const channelId = 'MI_CHANNEL_ID';
+        const channelId = 'UC-8YLhyQlCnvoJWRX81PuSg';
         const response = await fetch(`/api/youtube-rss?channelId=${channelId}`);
         const data = await response.json();
         
