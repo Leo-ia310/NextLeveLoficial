@@ -347,7 +347,6 @@ export default function BlogPage() {
             isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
           }`}>
             <div className="relative w-full max-w-5xl h-72 md:h-[500px] rounded-2xl overflow-hidden shadow-2xl group">
-              <div className="absolute inset-0 bg-gradient-to-t from-blue-950/80 to-transparent z-10 pointer-events-none group-hover:from-blue-950/60 transition-all duration-500"></div>
               <iframe
                 className="w-full h-full"
                 src={`https://www.youtube.com/embed/${getYouTubeVideoId(t.blog.introVideoUrl)}?controls=1&modestbranding=1&rel=0`}
