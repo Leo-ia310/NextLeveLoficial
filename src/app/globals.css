@@ -1,3 +1,4 @@
+/* Updated: 2025-12-13 - New typography system */
 /* Updated: 2025-11-18T18:49:31.178Z */
 /* Updated: 2025-11-15T03:40:30.704Z */
 /* Updated: 2025-11-14T20:35:53.655Z */
@@ -20,8 +21,9 @@
 /* Updated: 2025-10-29T22:48:09.515Z */
 /* Updated: 2025-10-29T00:42:54.655Z */
 /* Updated: 2025-10-28T23:05:31.477Z */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
 
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -123,10 +125,10 @@
   --color-teal: #009299;
   --color-teal-light: #00b8c1;
 
-  --font-sans: "Inter", sans-serif;
-  --font-logo: "Inter", sans-serif;
-  --font-subtitle: "Arial", sans-serif;
-  --font-heading: "Playfair Display", serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-logo: "Outfit", sans-serif;
+  --font-subtitle: "Outfit", sans-serif;
+  --font-heading: "Cormorant Garamond", serif;
 }
 
 @layer base {
