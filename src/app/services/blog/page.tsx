@@ -349,7 +349,7 @@ export default function BlogPage() {
             <div className="relative w-full max-w-5xl h-72 md:h-[500px] rounded-2xl overflow-hidden shadow-2xl group">
               <iframe
                 className="w-full h-full"
-                src={`https://www.youtube.com/embed/${getYouTubeVideoId(t.blog.introVideoUrl)}?controls=1&modestbranding=1&rel=0`}
+                src={`https://www.youtube.com/embed/${getYouTubeVideoId(t.blog.introVideoUrl)}?autoplay=1&controls=1&modestbranding=1&rel=0`}
                 title="Video de Presentación"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
