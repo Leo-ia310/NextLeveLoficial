@@ -288,6 +288,13 @@ export default function BlogPage() {
   const featuredPost = posts.find((post: Post) => post.category === 'finanzas');
 
   const getYouTubeVideoId = (url: string): string | null => {
+    // Manejo especial para shorts
+    if (url.includes('/shorts/')) {
+      const shortsMatch = url.match(/\/shorts\/([^?&\/\s]{11})/);
+      return shortsMatch ? shortsMatch[1] : null;
+    }
+    
+    // Regex original para otros tipos de URLs de YouTube
     const regex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
     const match = url.match(regex);
     return match ? match[1] : null;
