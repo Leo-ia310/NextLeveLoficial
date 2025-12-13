@@ -383,9 +383,16 @@ export default function BlogPage() {
               {youtubeVideos.map((video, index) => {
                 const isLarge = index % 5 === 0;
                 const isTall = index % 7 === 0;
+                const videoUrl = video.isShort 
+                  ? `https://www.youtube.com/shorts/${video.videoId}`
+                  : `https://www.youtube.com/watch?v=${video.videoId}`;
+                
                 return (
-                  <div
+                  <a
                     key={video.videoId}
+                    href={videoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     style={{ animationDelay: `${index * 100}ms` }}
                     className={`group relative rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-teal-500/20 transition-all duration-500 hover:scale-[1.02] animate-fade-in ${
                       isLarge ? 'md:col-span-2 md:row-span-2' : isTall ? 'row-span-2' : ''
@@ -393,13 +400,17 @@ export default function BlogPage() {
                   >
                     <div className="absolute inset-0 bg-gradient-to-t from-blue-950 via-blue-950/50 to-transparent z-10 opacity-60 group-hover:opacity-80 transition-opacity duration-300"></div>
                     <div className={`relative w-full h-full ${video.isShort ? 'aspect-[9/16]' : ''}`}>
-                      <iframe
+                      <Image
+                        src={video.thumbnail}
+                        alt={video.title}
+                        fill
                         className="w-full h-full object-cover"
-                        src={`https://www.youtube.com/embed/${video.videoId}`}
-                        title={video.title}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
                       />
+                      <div className="absolute inset-0 flex items-center justify-center z-10">
+                        <div className="h-16 w-16 rounded-full bg-red-600/90 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                          <Play className="h-8 w-8 text-white ml-1" fill="white" />
+                        </div>
+                      </div>
                     </div>
                     <div className="absolute bottom-0 left-0 right-0 p-6 z-20">
                       <h3 className="text-lg font-bold text-white line-clamp-2 group-hover:text-teal-400 transition-colors duration-300">
@@ -410,7 +421,7 @@ export default function BlogPage() {
                         {new Date(video.published).toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US', { month: 'short', day: 'numeric' })}
                       </div>
                     </div>
-                  </div>
+                  </a>
                 );
               })}
             </div>
