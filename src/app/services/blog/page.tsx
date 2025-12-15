@@ -116,7 +116,7 @@ const translations = {
       title: 'Insights and Trends',
       description: 'Stay updated with real news, in-depth analysis, and data-driven strategies.',
       noPosts: 'No posts in this category yet',
-      introVideoUrl: 'https://www.youtube.com/watch?v=YOUR_VIDEO_ID_HERE', // Cambiado a URL completo en lugar de ID
+      introVideoUrl: 'https://www.youtube.com/watch?v=YUwDgc-gW2g', // Cambiado a URL completo en lugar de ID
       readMore: 'Read more',
       categories: [
         { label: 'All', value: 'todos' as Category },
