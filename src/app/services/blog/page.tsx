@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
-import { Calendar, Clock, Play, TrendingUp, Users, DollarSign, Briefcase, ArrowRight, Sparkles } from 'lucide-react';
+import { Calendar, Clock, Play, TrendingUp, Users, DollarSign, Briefcase } from 'lucide-react';
 import Header from '@/components/sections/header';
 import Footer from '@/components/sections/footer';
 import { useLanguage } from '@/contexts/language-context';
@@ -105,25 +105,6 @@ const translations = {
             avatar: 'https://randomuser.me/api/portraits/women/68.jpg',
           },
           isVideoOnly: false, // Nuevo: indica que no es solo video
-        },
-        // Ejemplo de post solo video (como un short)
-        {
-          id: 4,
-          title: 'Short: Tendencia Rápida en Finanzas 2025',
-          slug: 'short-tendencia-finanzas-2025',
-          excerpt: '', // Vacío para posts solo video
-          image: '', // Vacío para posts solo video
-          youtubeId: 'dQw4w9WgXcQ', // ID del video short
-          category: 'finanzas' as Category,
-          tags: ['short', 'finanzas', 'tendencia'],
-          date: '2024-11-25',
-          readTime: '1 min', // Tiempo de lectura corto para shorts
-          author: {
-            name: 'Ana Ruiz',
-            avatar: 'https://randomuser.me/api/portraits/women/50.jpg',
-          },
-          isVideoOnly: true, // Nuevo: indica que es solo video
-          videoTitle: 'Tendencia Rápida en Finanzas 2025', // Nuevo: título específico para el video
         },
       ] as Post[],
     },
@@ -303,311 +284,326 @@ export default function BlogPage() {
   return (
   <>
     <Header />
-    <div className="min-h-screen bg-gradient-to-br from-blue-950 via-blue-900 to-blue-950 -mt-20 pt-20 relative overflow-hidden">
-      {/* Animated background effects */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute top-1/2 -left-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-teal-400/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
-      </div>
-
-      {/* Hero Section - Magazine style */}
-      <section className="container mx-auto px-4 pt-32 pb-12 relative z-10">
-        <div className={`max-w-4xl mx-auto text-center transition-all duration-1000 transform ${
+    <div className="min-h-screen bg-blue-950 -mt-20 pt-20">
+      {/* Hero Section - Rediseñado con animaciones */}
+      <section className="container mx-auto px-4 pt-24 pb-16">
+        <div className={`text-center space-y-6 mb-16 transition-all duration-1000 transform ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}>
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <Sparkles className="h-6 w-6 text-teal-400 animate-pulse" />
-            <Badge variant="secondary" className="bg-gradient-to-r from-teal-500 to-teal-600 text-white px-4 py-2 text-sm font-semibold">
-              {t.blog.badge}
-            </Badge>
-          </div>
-          <h1 className="text-6xl md:text-8xl font-serif font-black tracking-tight text-white leading-[0.9] mb-8 bg-clip-text">
+          <Badge variant="secondary" className="mb-4 bg-teal-500 text-white shadow-lg hover:shadow-teal-500/50 transition-all duration-300">
+            {t.blog.badge}
+          </Badge>
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif font-bold tracking-tight text-white leading-tight">
             {t.blog.title}
           </h1>
-          <p className="text-2xl md:text-3xl text-blue-200 font-light leading-relaxed mx-auto">
+          <p className="text-xl md:text-2xl text-blue-200 max-w-3xl mx-auto leading-relaxed">
             {t.blog.description}
           </p>
         </div>
 
-        {/* Floating category pills */}
-        <div className={`flex flex-wrap justify-center gap-3 mt-12 transition-all duration-1000 delay-200 transform ${
+        {/* Category Filter - Mejorado con animaciones */}
+        <div className={`flex flex-wrap justify-center gap-3 mb-16 transition-all duration-1000 delay-200 transform ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}>
           {categories.map((category: CategoryItem, index: number) => (
-            <button
+            <Button
               key={category.value}
+              variant={selectedCategory === category.value ? "default" : "outline"}
               onClick={() => setSelectedCategory(category.value)}
               style={{ transitionDelay: `${index * 50}ms` }}
-              className={`group relative px-8 py-4 rounded-full font-semibold transition-all duration-300 overflow-hidden ${
+              className={`rounded-full px-6 py-3 font-medium transition-all duration-300 transform hover:scale-105 ${
                 selectedCategory === category.value
-                  ? "text-white"
-                  : "text-teal-300 hover:text-white"
+                  ? "bg-teal-500 hover:bg-teal-600 text-white shadow-lg shadow-teal-500/50"
+                  : "border-2 border-teal-500 text-teal-400 bg-transparent hover:bg-teal-500/20 hover:border-teal-400"
               }`}
             >
-              <div className={`absolute inset-0 transition-all duration-300 ${
-                selectedCategory === category.value
-                  ? "bg-gradient-to-r from-teal-500 to-teal-600 opacity-100 scale-100"
-                  : "bg-teal-500/20 opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100"
-              }`}></div>
-              <span className="relative z-10 flex items-center gap-2">
-                {getCategoryIcon(category.value)}
-                {category.label}
-              </span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      {/* YouTube Videos - Asymmetric Grid */}
-      {selectedCategory === "todos" && (
-        <section className={`container mx-auto px-4 mb-20 relative z-10 transition-all duration-1000 delay-300 transform ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
-          <div className="flex items-center gap-4 mb-12">
-            <h2 className="text-5xl font-serif font-black text-white">
-              {language === 'es' ? 'Últimos Videos' : 'Latest Videos'}
-            </h2>
-            <div className="h-2 flex-grow bg-gradient-to-r from-teal-500/50 to-transparent rounded-full"></div>
-          </div>
-          
-          {loadingVideos ? (
-            <div className="flex items-center justify-center py-32">
-              <div className="relative">
-                <div className="h-24 w-24 rounded-full border-4 border-teal-500/20 border-t-teal-500 animate-spin"></div>
-                <Sparkles className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 h-8 w-8 text-teal-400 animate-pulse" />
-              </div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-[280px]">
-              {youtubeVideos.map((video, index) => {
-                const isLarge = index % 5 === 0;
-                const isTall = index % 7 === 0;
-                const videoUrl = video.isShort 
-                  ? `https://www.youtube.com/shorts/${video.videoId}`
-                  : `https://www.youtube.com/watch?v=${video.videoId}`;
-                
-                return (
-                  <a
-                    key={video.videoId}
-                    href={videoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ animationDelay: `${index * 100}ms` }}
-                    className={`group relative rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-teal-500/20 transition-all duration-500 hover:scale-[1.02] animate-fade-in ${
-                      isLarge ? 'md:col-span-2 md:row-span-2' : isTall ? 'row-span-2' : ''
-                    } ${video.isShort ? 'max-w-[280px] mx-auto' : ''}`}
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-t from-blue-950 via-blue-950/50 to-transparent z-10 opacity-60 group-hover:opacity-80 transition-opacity duration-300"></div>
-                    <div className={`relative w-full h-full ${video.isShort ? 'aspect-[9/16]' : ''}`}>
-                      <Image
-                        src={video.thumbnail}
-                        alt={video.title}
-                        fill
-                        className="w-full h-full object-cover"
-                      />
-                      <div className="absolute inset-0 flex items-center justify-center z-10">
-                        <div className="h-16 w-16 rounded-full bg-red-600/90 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                          <Play className="h-8 w-8 text-white ml-1" fill="white" />
-                        </div>
-                      </div>
-                    </div>
-                    <div className="absolute bottom-0 left-0 right-0 p-6 z-20">
-                      <h3 className="text-lg font-bold text-white line-clamp-2 group-hover:text-teal-400 transition-colors duration-300">
-                        {video.title}
-                      </h3>
-                      <div className="flex items-center gap-2 mt-2 text-sm text-blue-200">
-                        <Calendar className="h-4 w-4" />
-                        {new Date(video.published).toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US', { month: 'short', day: 'numeric' })}
-                      </div>
-                    </div>
-                  </a>
-                );
-              })}
-            </div>
-          )}
-        </section>
-      )}
-
-      {/* Blog Posts - Masonry Style Grid */}
-      <section className="container mx-auto px-4 pb-20 relative z-10">
-        <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
-          {filteredPosts.map((post: Post, index: number) => (
-            <div
-              key={post.id}
-              style={{ animationDelay: `${index * 100}ms` }}
-              className="break-inside-avoid animate-fade-in"
-            >
-              <Card className="group relative overflow-hidden rounded-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-teal-500/20 bg-blue-900/40 backdrop-blur-sm border-2 border-blue-800/50 hover:border-teal-500/50">
-                <Link href={`/blog/${post.slug}`}>
-                  <div className="relative overflow-hidden">
-                    {post.isVideoOnly && post.youtubeId ? (
-                      <div className="relative h-96">
-                        <iframe
-                          className="w-full h-full"
-                          src={`https://www.youtube.com/embed/${post.youtubeId}?controls=1&modestbranding=1&rel=0`}
-                          title={post.videoTitle || post.title}
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                        />
-                      </div>
-                    ) : (
-                      <>
-                        <div className="relative h-72">
-                          <Image
-                            src={post.image}
-                            alt={post.title}
-                            fill
-                            className="object-cover group-hover:scale-110 transition-transform duration-700"
-                          />
-                          {post.youtubeId && (
-                            <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/10 transition-all duration-300">
-                              <div className="h-16 w-16 rounded-full bg-white/90 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
-                                <Play className="h-8 w-8 text-teal-500 ml-1" />
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                        <div className="absolute top-4 right-4">
-                          <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center shadow-lg">
-                            {getCategoryIcon(post.category)}
-                          </div>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </Link>
-                <CardHeader className="p-6">
-                  <Link href={`/blog/${post.slug}`}>
-                    <h3 className="text-2xl font-serif font-bold text-white leading-tight hover:text-teal-400 transition-colors duration-300 line-clamp-3">
-                      {post.isVideoOnly ? (post.videoTitle || post.title) : post.title}
-                    </h3>
-                  </Link>
-                </CardHeader>
-                {!post.isVideoOnly && (
-                  <CardContent className="px-6 pb-6">
-                    <p className="text-blue-200 leading-relaxed line-clamp-3">
-                      {post.excerpt}
-                    </p>
-                    <div className="flex flex-wrap gap-2 mt-4">
-                      {post.tags.slice(0, 3).map((tag: string) => (
-                        <Badge key={tag} variant="outline" className="text-xs border-teal-500/50 text-teal-400 hover:bg-teal-500/10 transition-colors">
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                )}
-                <CardFooter className="flex items-center justify-between px-6 pb-6 pt-4 border-t border-blue-800/50">
-                  <div className="flex items-center gap-3">
-                    <Image
-                      src={post.author.avatar}
-                      alt={post.author.name}
-                      width={40}
-                      height={40}
-                      className="rounded-xl ring-2 ring-teal-500/20"
-                    />
-                    <span className="font-semibold text-white text-sm">{post.author.name}</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-blue-300">
-                    <Clock className="h-4 w-4" />
-                    {post.readTime}
-                  </div>
-                </CardFooter>
-              </Card>
-            </div>
+              {category.label}
+            </Button>
           ))}
         </div>
 
-        {filteredPosts.length === 0 && (
-          <div className="text-center py-32">
-            <div className="inline-block p-8 rounded-3xl bg-blue-900/40 backdrop-blur-sm border-2 border-blue-800/50">
-              <p className="text-3xl font-serif font-bold text-blue-200">
-                {t.blog.noPosts}
-              </p>
+        {/* Video de Presentación - Mejorado con animación */}
+        {selectedCategory === "todos" && t.blog.introVideoUrl && (
+          <div className={`mb-20 flex justify-center transition-all duration-1000 delay-300 transform ${
+            isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+          }`}>
+            <div className="relative w-full max-w-5xl h-72 md:h-[500px] rounded-2xl overflow-hidden shadow-2xl group">
+              <iframe
+                className="w-full h-full"
+                src={`https://www.youtube.com/embed/${getYouTubeVideoId(t.blog.introVideoUrl)}?controls=1&modestbranding=1&rel=0`}
+                title="Video de Presentación"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
             </div>
           </div>
         )}
-      </section>
 
-      {/* Featured Post - Bento Box Style */}
-      {selectedCategory === "todos" && featuredPost && (
-        <section className="container mx-auto px-4 pb-32 relative z-10">
-          <div className={`group relative rounded-3xl overflow-hidden transition-all duration-700 hover:shadow-2xl hover:shadow-teal-500/20 ${
-            isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-          }`} style={{ transitionDelay: '400ms' }}>
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-900/90 to-blue-950/90 backdrop-blur-sm"></div>
-            <div className="relative grid lg:grid-cols-5 gap-8 p-8 lg:p-12">
-              <div className="lg:col-span-3 space-y-6">
-                <div className="flex items-center gap-3">
-                  <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center">
-                    {getCategoryIcon(featuredPost.category)}
-                  </div>
-                  <div>
-                    <Badge variant="outline" className="capitalize border-teal-400 text-teal-400 mb-1">
-                      {featuredPost.category}
-                    </Badge>
-                    <div className="flex items-center gap-3 text-sm text-blue-300">
-                      <span>{new Date(featuredPost.date).toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US', { month: 'short', day: 'numeric' })}</span>
-                      <span>•</span>
-                      <span>{featuredPost.readTime}</span>
-                    </div>
-                  </div>
-                </div>
-                <h2 className="text-5xl lg:text-6xl font-serif font-black text-white leading-tight hover:text-teal-400 transition-colors duration-300 cursor-pointer">
-                  <Link href={`/blog/${featuredPost.slug}`}>
-                    {featuredPost.title}
-                  </Link>
-                </h2>
-                <p className="text-xl text-blue-200 leading-relaxed">
-                  {featuredPost.excerpt}
-                </p>
-                <div className="flex items-center justify-between pt-6">
-                  <div className="flex items-center gap-4">
-                    <Image
-                      src={featuredPost.author.avatar}
-                      alt={featuredPost.author.name}
-                      width={56}
-                      height={56}
-                      className="rounded-2xl ring-2 ring-teal-500/30"
-                    />
-                    <div>
-                      <p className="font-bold text-white text-lg">{featuredPost.author.name}</p>
-                      <p className="text-sm text-blue-300">Author</p>
-                    </div>
-                  </div>
-                  <Button asChild className="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white rounded-2xl px-8 py-6 text-lg font-semibold shadow-lg hover:shadow-teal-500/50 transition-all duration-300">
-                    <Link href={`/blog/${featuredPost.slug}`} className="flex items-center gap-2">
-                      {t.blog.readMore}
-                      <ArrowRight className="h-5 w-5" />
-                    </Link>
-                  </Button>
-                </div>
+        {/* Últimos videos de YouTube - Rediseñado */}
+        {selectedCategory === "todos" && (
+          <div className={`mb-20 transition-all duration-1000 delay-400 transform ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}>
+            <div className="flex items-center justify-between mb-8">
+              <h2 className="text-4xl font-serif font-bold text-white">
+                {language === 'es' ? 'Últimos videos de YouTube' : 'Latest YouTube Videos'}
+              </h2>
+              <div className="h-1 flex-grow ml-8 bg-gradient-to-r from-teal-500 to-transparent rounded"></div>
+            </div>
+            
+            {loadingVideos ? (
+              <div className="text-center py-16">
+                <div className="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-teal-500"></div>
+                <p className="text-blue-200 mt-4">{language === 'es' ? 'Cargando videos...' : 'Loading videos...'}</p>
               </div>
-              <div className="lg:col-span-2">
-                <div className="relative h-full min-h-[400px] rounded-2xl overflow-hidden">
-                  {featuredPost.youtubeId ? (
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {youtubeVideos.map((video, index) => (
+                  <Card 
+                    key={video.videoId} 
+                    style={{ animationDelay: `${index * 100}ms` }}
+                    className={`overflow-hidden hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 rounded-2xl bg-blue-900/40 backdrop-blur-sm border-2 border-blue-800/50 hover:border-teal-500/50 animate-fade-in ${
+                      video.isShort ? 'md:col-span-1' : ''
+                    }`}
+                  >
+                    <div className={`relative overflow-hidden rounded-t-2xl group ${
+                      video.isShort ? 'h-[500px] max-w-[280px] mx-auto' : 'h-56'
+                    }`}>
+                      <iframe
+                        className="w-full h-full transform group-hover:scale-105 transition-transform duration-500"
+                        src={`https://www.youtube.com/embed/${video.videoId}`}
+                        title={video.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                    <CardHeader className="p-6">
+                      <h3 className="text-lg font-serif font-bold line-clamp-2 text-white hover:text-teal-400 transition-colors duration-300">
+                        {video.title}
+                      </h3>
+                      {video.description && (
+                        <p className="text-sm text-blue-300 line-clamp-2 mt-2 leading-relaxed">
+                          {video.description}
+                        </p>
+                      )}
+                    </CardHeader>
+                    <CardFooter className="flex items-center justify-between px-6 pb-6 pt-4 border-t border-blue-800/50">
+                      <div className="flex items-center gap-2 text-sm text-blue-300">
+                        <Calendar className="h-4 w-4" />
+                        {new Date(video.published).toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US', {
+                          year: 'numeric',
+                          month: 'short',
+                          day: 'numeric'
+                        })}
+                      </div>
+                    </CardFooter>
+                  </Card>
+                ))}
+              </div>
+            )}
+            
+            {!loadingVideos && youtubeVideos.length === 0 && (
+              <div className="text-center py-16">
+                <p className="text-xl text-blue-200">{language === 'es' ? 'No hay videos disponibles' : 'No videos available'}</p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Featured Post - Rediseñado */}
+        {selectedCategory === "todos" && featuredPost && (
+          <Card className={`mb-20 overflow-hidden border-2 border-blue-800/50 hover:border-teal-500/50 hover:shadow-2xl transition-all duration-500 rounded-2xl bg-blue-900/40 backdrop-blur-sm ${
+            isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+          }`} style={{ transitionDelay: '500ms' }}>
+            <div className="grid md:grid-cols-2 gap-0">
+              <div className="relative h-80 md:h-full rounded-l-2xl overflow-hidden group">
+                {featuredPost.youtubeId ? (
+                  <div className="relative w-full h-full">
                     <iframe
-                      className="w-full h-full"
+                      className="w-full h-full transform group-hover:scale-105 transition-transform duration-700"
                       src={`https://www.youtube.com/embed/${featuredPost.youtubeId}?autoplay=1&mute=1&loop=1&playlist=${featuredPost.youtubeId}`}
                       title={featuredPost.title}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
                     />
-                  ) : (
+                    <Badge className="absolute top-6 left-6 z-10 bg-teal-500 text-white px-4 py-2 text-sm font-semibold shadow-lg">
+                      ✨ Destacado
+                    </Badge>
+                  </div>
+                ) : (
+                  <>
                     <Image
                       src={featuredPost.image}
                       alt={featuredPost.title}
                       fill
-                      className="object-cover"
+                      className="object-cover transform group-hover:scale-105 transition-transform duration-700"
                     />
-                  )}
+                    <Badge className="absolute top-6 left-6 bg-teal-500 text-white px-4 py-2 text-sm font-semibold shadow-lg">
+                      ✨ Destacado
+                    </Badge>
+                  </>
+                )}
+              </div>
+              <div className="p-10 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-3 mb-6">
+                    {getCategoryIcon(featuredPost.category)}
+                    <Badge variant="outline" className="capitalize border-teal-500 text-teal-400 px-3 py-1">
+                      {featuredPost.category}
+                    </Badge>
+                  </div>
+                  <h2 className="text-4xl font-serif font-bold mb-6 hover:text-teal-400 transition-colors duration-300 text-white leading-tight">
+                    <Link href={`/blog/${featuredPost.slug}`}>
+                      {featuredPost.title}
+                    </Link>
+                  </h2>
+                  <p className="text-blue-200 mb-8 line-clamp-3 text-lg leading-relaxed">
+                    {featuredPost.excerpt}
+                  </p>
+                  <div className="flex items-center gap-6 text-sm text-blue-300 mb-8">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="h-5 w-5" />
+                      {new Date(featuredPost.date).toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                      })}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Clock className="h-5 w-5" />
+                      {featuredPost.readTime}
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <Image
+                      src={featuredPost.author.avatar}
+                      alt={featuredPost.author.name}
+                      width={48}
+                      height={48}
+                      className="rounded-full ring-2 ring-teal-500/30"
+                    />
+                    <span className="font-semibold text-white text-lg">{featuredPost.author.name}</span>
+                  </div>
+                  <Button asChild className="bg-teal-500 hover:bg-teal-600 text-white rounded-full px-6 py-3 shadow-lg hover:shadow-teal-500/50 transition-all duration-300 transform hover:scale-105">
+                    <Link href={`/blog/${featuredPost.slug}`}>
+                      {t.blog.readMore} →
+                    </Link>
+                  </Button>
                 </div>
               </div>
             </div>
+          </Card>
+        )}
+      </section>
+
+      {/* Blog Grid - Rediseñado con animaciones stagger */}
+      <section className="container mx-auto px-4 pb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredPosts.map((post: Post, index: number) => (
+            <Card 
+              key={post.id}
+              style={{ animationDelay: `${index * 100}ms` }}
+              className="overflow-hidden hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 flex flex-col rounded-2xl bg-blue-900/40 backdrop-blur-sm border-2 border-blue-800/50 hover:border-teal-500/50 animate-fade-in group"
+            >
+              <Link href={`/blog/${post.slug}`}>
+                <div className="relative h-64 overflow-hidden rounded-t-2xl">
+                  {post.isVideoOnly && post.youtubeId ? (
+                    <iframe
+                      className="w-full h-full transform group-hover:scale-110 transition-transform duration-700"
+                      src={`https://www.youtube.com/embed/${post.youtubeId}?controls=1&modestbranding=1&rel=0`}
+                      title={post.videoTitle || post.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <>
+                      <Image
+                        src={post.image}
+                        alt={post.title}
+                        fill
+                        className="object-cover group-hover:scale-110 transition-transform duration-700"
+                      />
+                      {post.youtubeId && (
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/20 transition-all duration-300">
+                          <div className="h-16 w-16 rounded-full bg-white/90 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300 shadow-xl">
+                            <Play className="h-8 w-8 text-teal-500 ml-1" />
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  )}
+                  <div className="absolute top-4 right-4">
+                    <Badge variant="secondary" className="capitalize flex items-center gap-2 bg-teal-500/90 backdrop-blur-sm text-white px-3 py-1.5 shadow-lg">
+                      {getCategoryIcon(post.category)}
+                      {post.category}
+                    </Badge>
+                  </div>
+                </div>
+              </Link>
+              <CardHeader className="p-6">
+                <Link href={`/blog/${post.slug}`}>
+                  <h3 className="text-2xl font-serif font-bold line-clamp-2 hover:text-teal-400 transition-colors duration-300 text-white leading-tight">
+                    {post.isVideoOnly ? (post.videoTitle || post.title) : post.title}
+                  </h3>
+                </Link>
+              </CardHeader>
+              <CardContent className="flex-grow px-6">
+                {!post.isVideoOnly && (
+                  <>
+                    <p className="text-blue-200 line-clamp-3 leading-relaxed mb-4">
+                      {post.excerpt}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {post.tags.slice(0, 2).map((tag: string) => (
+                        <Badge key={tag} variant="outline" className="text-xs border-teal-500 text-teal-400 hover:bg-teal-500/10 transition-colors duration-200">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  </>
+                )}
+                {post.isVideoOnly && (
+                  <div className="flex flex-wrap gap-2">
+                    {post.tags.slice(0, 2).map((tag: string) => (
+                      <Badge key={tag} variant="outline" className="text-xs border-teal-500 text-teal-400 hover:bg-teal-500/10 transition-colors duration-200">
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+              <CardFooter className="flex items-center justify-between px-6 pb-6 pt-4 border-t border-blue-800/50">
+                <div className="flex items-center gap-3">
+                  <Image
+                    src={post.author.avatar}
+                    alt={post.author.name}
+                    width={36}
+                    height={36}
+                    className="rounded-full ring-2 ring-teal-500/20"
+                  />
+                  <div className="text-sm">
+                    <p className="font-semibold text-white">{post.author.name}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 text-sm text-blue-300">
+                  <Clock className="h-4 w-4" />
+                  {post.readTime}
+                </div>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+
+        {filteredPosts.length === 0 && (
+          <div className="text-center py-20">
+            <p className="text-2xl text-blue-200">
+              {t.blog.noPosts}
+            </p>
           </div>
-        </section>
-      )}
+        )}
+      </section>
     </div>
     <Footer />
     <style jsx global>{`
