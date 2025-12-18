@@ -340,7 +340,7 @@ export const translations = {
           company: '',
           role: 'estrategia y finanzas',
           website: 'https://latinobusinessfoundation.org/',
-          photo: 'https://www.izaguirrelawfirm.com/wp-content/uploads/2025/08/Rebrand-white-1.png',
+          photo: 'Latinos.jpeg',
           quote: 'Trabajar con ellos en estrategia y finanzas me da seguridad y claridad para dirigir mi negocio de manera más efectiva.',
           category: 'finance',
         },
