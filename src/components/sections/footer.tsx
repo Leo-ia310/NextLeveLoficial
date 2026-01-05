@@ -218,7 +218,7 @@ const Footer = () => {
         <div className="mt-12 border-t border-[#009299]/20 pt-8">
           <div className="flex flex-col-reverse items-center justify-center gap-4 text-xs text-neutral-400 sm:flex-row">
             <p className="text-center">
-              © 2025 NEXTLEVEL. {language === 'es' ? 'Todos los derechos reservados.' : 'All rights reserved.'}
+              © {new Date().getFullYear()} NEXTLEVEL. {language === 'es' ? 'Todos los derechos reservados.' : 'All rights reserved.'}
             </p>
           </div>
         </div>
