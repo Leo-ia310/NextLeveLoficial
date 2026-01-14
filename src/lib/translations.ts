@@ -16,34 +16,34 @@ export const translations = {
     // Hero
     hero: {
       badge: 'Next Level · BUSINESS CONSULTING',
-      title: 'Desarrollo de negocios, Contabilidad, Marketing y Ventas',
+      title: 'Desarrollo de Negocios, Contabilidad, Marketing Digital y Ventas',
       slide1: {
-        category: 'MARKETING: MARKETING DIGITAL - CRECIMIENTO Y POSICIONAMIENTO',
-        description: 'Impulsamos tu negocio con estrategias de marketing innovadoras y efectivas.',
+        category: 'MARKETING DIGITAL: CRECIMIENTO, POSICIONAMIENTO Y GENERACIÓN DE LEADS',
+        description: 'Impulsamos tu negocio con estrategias de marketing innovadoras y efectivas para el mercado latino.',
       },
       slide2: {
-        category: 'FINANZAS: PLANIFICACIÓN EMPRESARIAL, REPARACIÓN DE CRÉDITO, FLUJO DE CAJA',
-        description: 'Optimizamos tus finanzas para maximizar rentabilidad y crecimiento sostenible.',
+        category: 'FINANZAS: PLANIFICACIÓN EMPRESARIAL, REPARACIÓN DE CRÉDITO Y FLUJO DE CAJA',
+        description: 'Optimizamos tus finanzas para maximizar rentabilidad y asegurar un crecimiento sostenible.',
       },
       slide3: {
-        category: 'CONTABILIDAD e IMPUESTOS',
-        description: 'Mantenemos tus cuentas en orden para que te enfoques en hacer crecer tu negocio.',
+        category: 'CONTABILIDAD INTEGRAL e IMPUESTOS PARA EMPRENDEDORES',
+        description: 'Mantenemos tus cuentas en orden para que te enfoques en escalar tu empresa sin preocupaciones.',
       },
         slide4: {
-        category: 'GESTION DE OPERACIONES',
-        description: 'Mejoramos la eficiencia de tus procesos para optimizar recursos y tiempo.',
+        category: 'GESTIÓN DE OPERACIONES Y EFICIENCIA EMPRESARIAL',
+        description: 'Mejoramos la eficiencia de tus procesos para optimizar recursos, tiempo y productividad.',
       },
       slide5: {
-        category: 'TECNOLOGIA: AUTOMATIZACIÓN, CRM, COMERCIO ELECTRÓNICO',
+        category: 'TECNOLOGÍA: AUTOMATIZACIÓN, CRM Y SOLUCIONES DE COMERCIO ELECTRÓNICO',
         description: 'Implementamos soluciones tecnológicas que impulsan la innovación y competitividad de tu empresa.',
       },
       slide6: {
-        category: 'ESTRATEGIA EMPRESARIAL',
-        description: 'Diseñamos planes estratégicos que aseguran crecimiento sostenido y ventaja competitiva.',
+        category: 'ESTRATEGIA EMPRESARIAL Y CONSULTORÍA PERSONALIZADA',
+        description: 'Diseñamos planes estratégicos que aseguran ventaja competitiva y crecimiento sostenido.',
       },
       slide7: {
-        category: 'DESARROLLO WEB · MANTENIMIENTO · SEO',
-        description: 'Creamos plataformas digitales atractivas y funcionales para potenciar tu presencia online.',
+        category: 'DESARROLLO WEB OPTIMIZADO PARA SEO Y MANTENIMIENTO',
+        description: 'Creamos plataformas digitales modernas y funcionales que potencian tu presencia online.',
       },
       cta1: 'Ver Servicio', 
       cta2: 'Ver Servicio', 

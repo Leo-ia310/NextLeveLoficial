@@ -328,13 +328,13 @@ export default function BlogPage() {
             isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
           }`}>
             <div className="relative w-full max-w-5xl h-72 md:h-[500px] rounded-2xl overflow-hidden shadow-2xl group">
-              <iframe
-                className="w-full h-full"
-                src={`https://www.youtube.com/embed/${getYouTubeVideoId(t.blog.introVideoUrl)}?autoplay=1&controls=1&modestbranding=1&rel=0`}
-                title="Video de Presentación"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
+                <iframe
+                  className="w-full h-full"
+                  src={`https://www.youtube.com/embed/${getYouTubeVideoId(t.blog.introVideoUrl)}?autoplay=1&mute=1&controls=1&modestbranding=1&rel=0`}
+                  title="Video de Presentación"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
             </div>
           </div>
         )}

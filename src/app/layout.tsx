@@ -7,19 +7,23 @@ import { LanguageProvider } from "@/contexts/language-context";
 import { Analytics } from "@vercel/analytics/react";
 
 export const metadata: Metadata = {
-  title: "Next Level Business Co – Digital Solutions for Scalable Growth",
-  description: "Professional digital services that help businesses grow, automate, and expand strategically.",
+  title: "Next Level Business Consulting | Consultoría de Negocios para Latinos",
+  description: "Consultoría integral para latinos en EE.UU. y Latinoamérica. Expertos en Marketing, Desarrollo Web, Finanzas y Estrategia. Potenciamos tu crecimiento empresarial en español e inglés.",
   keywords: [
-    "business consulting",
-    "digital marketing",
-    "financial advisory",
-    "accounting services",
-    "corporate finance",
-    "marketing strategy",
+    "business consulting for latinos",
+    "consultoría de negocios para latinos",
+    "digital marketing for entrepreneurs",
+    "marketing digital para emprendedores",
+    "financial advisory for latinos",
+    "asesoría financiera para latinos",
+    "web development and SEO",
+    "desarrollo web y SEO",
     "business growth consulting",
-    "professional accounting",
-    "integrated business solutions",
-    "US consulting firm"
+    "consultoría de crecimiento empresarial",
+    "Latino business consultants USA",
+    "consultores de negocios latinos",
+    "Next Level Consulting",
+    "Next Level Business Consulting"
   ],
   authors: [{ name: "Next Level Business Consulting" }],
   creator: "Next Level Business Consulting",
@@ -28,22 +32,23 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.nextlevelbusinessco.com",
     languages: {
-      "x-default": "https://www.nextlevelbusinessco.com"
+      "en-US": "https://www.nextlevelbusinessco.com",
+      "es-ES": "https://www.nextlevelbusinessco.com"
     }
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "es_US",
     url: "https://www.nextlevelbusinessco.com",
-    title: "Digital Growth & Automation Services – Next Level Business Co",
-    description: "Scalable digital solutions designed to enhance growth, branding, and performance for modern businesses.",
+    title: "Next Level Business Consulting | Digital Solutions & Growth",
+    description: "Expert consulting for Latino entrepreneurs in the USA and Latin America. Strategic marketing, web development, and financial advisory.",
     siteName: "Next Level Business Consulting",
     images: "/Logo.jpg",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Next Level Business Co – Digital Solutions",
-    description: "Smart, effective tools for business growth and optimization.",
+    title: "Next Level Business Consulting | Bilingual Consulting Experts",
+    description: "Empowering Latino businesses through technology, strategy, and finance.",
     images: "/Logo.jpg",
   },
   robots: {
@@ -57,12 +62,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    // Add your verification codes here when available:
-    // google: "your-google-code",
-    // yandex: "your-yandex-code",
-    // bing: "your-bing-code",
-  },
 };
 
 const structuredData = {
@@ -70,15 +69,35 @@ const structuredData = {
   "@type": "ProfessionalService",
   "@id": "https://www.nextlevelbusinessco.com",
   "name": "Next Level Business Consulting",
-  "description": "Professional digital services for business growth, automation, and online expansion.",
+  "description": "Integral business consulting for Latinos in the USA and Latin America. Specializing in Marketing, Web Development, Finance, and Strategy. Services available in English and Spanish.",
   "url": "https://www.nextlevelbusinessco.com",
   "logo": "/logo.jpg",
   "image": "/Logo.jpg",
   "address": {
     "@type": "PostalAddress",
     "addressCountry": "US",
-    "addressLocality": "United States"
+    "addressLocality": "United States",
+    "description": "Serving clients nationwide and across Latin America."
   },
+  "areaServed": [
+    {
+      "@type": "Country",
+      "name": "United States"
+    },
+    {
+      "@type": "Country",
+      "name": "Mexico"
+    },
+    {
+      "@type": "Country",
+      "name": "Colombia"
+    },
+    {
+      "@type": "Country",
+      "name": "Latin America"
+    }
+  ],
+  "knowsLanguage": ["en", "es"],
   "sameAs": [
     "https://www.instagram.com/nextlevelbusinessco/",
     "https://www.linkedin.com/company/next-level-business-consulting-llc/"

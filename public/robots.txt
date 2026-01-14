@@ -1,5 +1,4 @@
-# robots.txt
 User-agent: *
 Allow: /
 
-Sitemap: https://www.nextlevelbusiness.com/sitemap.xml
+Sitemap: https://www.nextlevelbusinessco.com/sitemap.xml

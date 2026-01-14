@@ -7,36 +7,44 @@ import { useLanguage } from '@/contexts/language-context';
 import { translations } from '@/lib/translations';
 
 interface Slide {
+  id: number;
   imgSrc: string;
   alt: string;
 }
 
 const slideImages: Slide[] = [
   {
+    id: 1,
     imgSrc: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1920&q=80",
     alt: "Consultoría de Marketing Estratégico - Crecimiento y Posicionamiento Digital",
   },
   {
+    id: 2,
     imgSrc: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/1e59a2b4-1255-4495-a26b-2e5ea7a74660/generated_images/financial-advisory-concept-illustration--17047cd6-20251029233035.jpg",
     alt: "Asesoría Financiera Integral - Planificación y Optimización de Recursos",
   },
   {
+    id: 3,
     imgSrc: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/1e59a2b4-1255-4495-a26b-2e5ea7a74660/generated_images/accounting-and-business-management-conce-8c2a96f2-20251029233035.jpg",
     alt: "Contabilidad y Gestión Empresarial - Control Financiero Profesional",
   },
   {
+    id: 4,
     imgSrc: "https://plus.unsplash.com/premium_photo-1681074963670-2110c58f4c24?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     alt: "GESTION DE OPERACIONES",
   },
   {
+    id: 5,
     imgSrc: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/1e59a2b4-1255-4495-a26b-2e5ea7a74660/generated_images/financial-advisory-concept-illustration--17047cd6-20251029233035.jpg",
     alt: "TECNOLOGÍA Y TRANSFORMACIÓN",
   },
   {
+    id: 6,
     imgSrc: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/1e59a2b4-1255-4495-a26b-2e5ea7a74660/generated_images/accounting-and-business-management-conce-8c2a96f2-20251029233035.jpg",
     alt: "ESTRATEGIA EMPRESARIAL",
   },
   {
+    id: 7,
     imgSrc: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/1e59a2b4-1255-4495-a26b-2e5ea7a74660/generated_images/accounting-and-business-management-conce-8c2a96f2-20251029233035.jpg",
     alt: "'DESARROLLO WEB · MANTENIMIENTO · SEO",
   }
@@ -93,7 +101,7 @@ const HeroCarousel = () => {
       <div className="absolute inset-0">
         {slideImages.map((slide, index) => (
           <div
-            key={slide.imgSrc}
+            key={slide.id}
             className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === currentIndex ? 'opacity-100' : 'opacity-0'}`}
             aria-hidden={index !== currentIndex}
           >
