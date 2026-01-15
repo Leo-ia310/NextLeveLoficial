@@ -158,32 +158,57 @@ export const blogPosts: Record<string, Record<string, Post[]>> = {
         id: 1,
         title: 'What is Bookkeeping?',
         slug: 'what-is-bookkeeping',
-        excerpt: 'Learn what bookkeeping is, why it is vital for your company, and how it differs from accounting.',
+        excerpt: 'Learn more about what bookkeepers do and how to start in this career.',
         content: `
-          <p><strong>Bookkeeping</strong> is the process of recording daily financial transactions and maintaining accurate financial records. It is the heart of any healthy accounting system.</p>
-          
-          <h3>Why is it important?</h3>
-          <p>Without an accurate record of sales, purchases, payments, and receipts, it is impossible to know if your business is truly profitable. Bookkeeping allows you to:</p>
+          <p><strong>Bookkeepers</strong> manage a company's financial accounts, ensuring they are accurate and easy to review. Their work plays an important role in the operation of a successful business.</p>
+
+          <h3>What is Bookkeeping?</h3>
+          <p><strong>Bookkeeping</strong> is the process of tracking a company's financial transactions. These services include recording the money coming in and out of a business, such as customer payments and payments made to suppliers. Although accountants used to keep this information in physical books, much of the process is now done in computer programs.</p>
+          <p>It is a skill used in both large and small businesses, and necessary in almost all businesses and industries.</p>
+
+          <blockquote>
+            <p><strong>Did you know...?</strong> Bookkeeping as a profession dates back to the 15th century, when Italian mathematician Frater Luca Pacioli—the father of modern accounting—detailed many accounting systems and tools that are still used today, including double-entry accounting.</p>
+          </blockquote>
+
+          <h3>What Does a Bookkeeper Do?</h3>
+          <p>A bookkeeper's job can vary depending on the needs of businesses. They can work in a large company, a small one, or as a freelancer. Here are some of the tasks you can perform as part of this job:</p>
           <ul>
-            <li>Maintain accurate records for tax compliance.</li>
-            <li>Manage cash flow effectively.</li>
-            <li>Make informed decisions based on real data.</li>
-            <li>Facilitate your accountant's work at the end of the year.</li>
+            <li>Record transactions using accounting programs, spreadsheets, and databases</li>
+            <li>Collect and organize financial records, cash flow statements, bank documents, and loss statements</li>
+            <li>Generate invoices and receive payments from customers</li>
+            <li>Track debits and credits from various accounts</li>
+            <li>Reconcile financial statements</li>
+            <li>Create balance sheets and income statements</li>
+            <li>Review the accuracy of reports</li>
+            <li>Complete payroll</li>
+            <li>File the company's tax returns</li>
           </ul>
 
+          <h3>Bookkeeper Salaries: How Much Can You Earn?</h3>
+          <p>The average annual salary for bookkeepers in Mexico is approximately <strong>169,223 MXN</strong> according to Salary Expert data. You can choose between full-time or part-time positions and even work in an office or from home, which offers great flexibility.</p>
+
+          <h3>Bookkeeper vs. Accountant: What's the Difference?</h3>
+          <p>Both accountants and bookkeepers work to maintain accurate financial records, and sometimes the terms are used interchangeably. However, there are important differences:</p>
+          <ul>
+            <li><strong>Bookkeepers:</strong> Focus on administrative tasks, such as completing payroll and recording money in and out.</li>
+            <li><strong>Accountants:</strong> Help businesses understand the big picture of their financial situation. They can interpret financial records prepared by a bookkeeper to assess a company's financial health. They can also perform audits and prepare tax returns.</li>
+          </ul>
+          <p>Becoming an accountant usually requires more training, but being a bookkeeper can be an excellent first step in your financial career.</p>
+
           <h3>Bookkeeping Methods</h3>
+          <p>There are three main approaches that businesses commonly use:</p>
           <ol>
-            <li><strong>Single-entry:</strong> Each transaction is recorded only once. Ideal for very small businesses.</li>
-            <li><strong>Double-entry:</strong> Each transaction is recorded twice (a debit and a credit). More accurate and helps detect errors.</li>
-            <li><strong>Accrual Accounting:</strong> Records transactions when they are incurred, offering a more complete financial view.</li>
+            <li><strong>Single-Entry:</strong> Each transaction is recorded only once. Ideal for very small businesses with low transaction volume.</li>
+            <li><strong>Double-Entry:</strong> Each transaction is recorded twice (a debit and a credit). It is more accurate and helps detect errors easily. This method was developed by Luca Pacioli in the 15th century.</li>
+            <li><strong>Accrual Accounting:</strong> Records transactions when they are incurred, not necessarily when money changes hands. It offers a more complete financial view.</li>
           </ol>
         `,
         image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1920&q=80',
         youtubeId: null,
         category: 'finanzas',
-        tags: ['bookkeeping', 'what is bookkeeping', 'accounting', 'finance', 'bookkeeper', 'financial records', 'small business accounting'],
+        tags: ['bookkeeping', 'what is bookkeeping', 'accounting', 'finance', 'bookkeeper', 'financial records', 'small business accounting', 'career'],
         date: '2025-01-10',
-        readTime: '7 min',
+        readTime: '8 min',
         author: {
           name: 'Maria Fernandez',
           avatar: 'https://randomuser.me/api/portraits/women/44.jpg',
