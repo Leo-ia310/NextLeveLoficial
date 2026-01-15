@@ -116,8 +116,34 @@ export default async function BlogPostPage({ params }: Props) {
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
 
-              {/* Tags */}
+              {/* Call to Action */}
               <div className="mt-12 pt-8 border-t border-blue-800/50">
+                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-teal-600 via-teal-500 to-emerald-500 p-8 md:p-10 shadow-xl">
+                  <div className="absolute top-0 right-0 -mt-4 -mr-4 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
+                  <div className="absolute bottom-0 left-0 -mb-4 -ml-4 h-24 w-24 rounded-full bg-white/10 blur-xl" />
+                  <div className="relative z-10 text-center">
+                    <span className="inline-block mb-4 text-4xl">📊</span>
+                    <h3 className="text-2xl md:text-3xl font-serif font-bold text-white mb-4">
+                      ¿Necesitas ayuda con tu contabilidad?
+                    </h3>
+                    <p className="text-white/90 text-lg mb-6 max-w-xl mx-auto">
+                      Deja que nuestros expertos se encarguen de tus finanzas mientras tú te enfocas en hacer crecer tu negocio.
+                    </p>
+                    <Link 
+                      href="/services/accounting"
+                      className="inline-flex items-center gap-2 bg-white text-teal-600 font-semibold px-8 py-4 rounded-full hover:bg-blue-950 hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+                    >
+                      Ver Servicio de Contabilidad
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                      </svg>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              {/* Tags */}
+              <div className="mt-8 pt-8 border-t border-blue-800/50">
                 <div className="flex flex-wrap gap-2">
                   {post.tags.map(tag => (
                     <Badge key={tag} variant="outline" className="border-blue-700 text-blue-300 hover:bg-blue-800/30 transition-colors">
