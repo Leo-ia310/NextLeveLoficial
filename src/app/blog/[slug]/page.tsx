@@ -105,10 +105,11 @@ export default async function BlogPostPage({ params }: Props) {
               {/* Content */}
               <div 
                 className="prose prose-invert prose-teal max-w-none 
-                prose-headings:font-serif prose-headings:text-white prose-headings:mb-6
-                prose-p:text-white prose-p:leading-relaxed prose-p:text-lg prose-p:text-justify prose-p:mb-6
-                prose-li:text-white prose-li:mb-2 prose-strong:text-teal-400
-                prose-ul:my-6 prose-ol:my-6 prose-blockquote:my-8"
+                prose-headings:font-serif prose-headings:!text-white prose-headings:mb-6
+                prose-p:!text-white prose-p:leading-relaxed prose-p:text-lg prose-p:text-justify prose-p:mb-6
+                prose-li:!text-white prose-li:mb-2 prose-strong:!text-teal-400
+                prose-ul:my-6 prose-ol:my-6 prose-blockquote:my-8
+                [&_*]:!text-white [&_strong]:!text-teal-400"
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
 
