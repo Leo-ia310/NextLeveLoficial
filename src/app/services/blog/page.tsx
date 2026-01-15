@@ -308,17 +308,7 @@ export default function BlogPage() {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <Image
-                      src={featuredPost.author.avatar}
-                      alt={featuredPost.author.name}
-                      width={48}
-                      height={48}
-                      className="rounded-full ring-2 ring-teal-500/30"
-                    />
-                    <span className="font-semibold text-white text-lg">{featuredPost.author.name}</span>
-                  </div>
+                <div className="flex items-center justify-end">
                   <Button asChild className="bg-teal-500 hover:bg-teal-600 text-white rounded-full px-6 py-3 shadow-lg hover:shadow-teal-500/50 transition-all duration-300 transform hover:scale-105">
                     <Link href={`/blog/${featuredPost.slug}`}>
                       {t.readMore} →
