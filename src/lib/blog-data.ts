@@ -94,7 +94,7 @@ export const blogPosts: Record<string, Record<string, Post[]>> = {
     posts: [
       {
         id: 1,
-        title: 'What is Bookkeeping? The Complete Guide for Your Business',
+        title: 'What is Bookkeeping?',
         slug: 'what-is-bookkeeping',
         excerpt: 'Learn what bookkeeping is, why it is vital for your company, and how it differs from accounting.',
         content: `
