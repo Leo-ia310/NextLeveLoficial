@@ -7,21 +7,27 @@ import { LanguageProvider } from "@/contexts/language-context";
 import { Analytics } from "@vercel/analytics/react";
 
 export const metadata: Metadata = {
-  title: "Next Level Business Consulting | Consultoría de Negocios para Latinos",
-  description: "Consultoría integral para latinos en EE.UU. y Latinoamérica. Expertos en Marketing, Desarrollo Web, Finanzas y Estrategia. Potenciamos tu crecimiento empresarial en español e inglés.",
+  title: "Next Level Business Consulting | Business Consulting for Latino Entrepreneurs",
+  description: "Expert business consulting for Latino entrepreneurs in the USA and Latin America. We specialize in Digital Marketing, Web Development, Financial Advisory, and Business Strategy. Bilingual services in English and Spanish.",
   keywords: [
+    "business consulting",
     "business consulting for latinos",
-    "consultoría de negocios para latinos",
-    "digital marketing for entrepreneurs",
-    "marketing digital para emprendedores",
-    "financial advisory for latinos",
-    "asesoría financiera para latinos",
-    "web development and SEO",
-    "desarrollo web y SEO",
-    "business growth consulting",
-    "consultoría de crecimiento empresarial",
-    "Latino business consultants USA",
-    "consultores de negocios latinos",
+    "latino business consultants",
+    "small business consulting",
+    "digital marketing consulting",
+    "web development services",
+    "financial consulting",
+    "business strategy consulting",
+    "marketing agency for small business",
+    "SEO services",
+    "business growth strategy",
+    "entrepreneur consulting",
+    "startup consulting",
+    "bilingual business consulting",
+    "consultoría de negocios",
+    "marketing digital",
+    "desarrollo web",
+    "asesoría financiera",
     "Next Level Consulting",
     "Next Level Business Consulting"
   ],
@@ -38,17 +44,17 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "es_US",
+    locale: "en_US",
     url: "https://www.nextlevelbusinessco.com",
-    title: "Next Level Business Consulting | Digital Solutions & Growth",
-    description: "Expert consulting for Latino entrepreneurs in the USA and Latin America. Strategic marketing, web development, and financial advisory.",
+    title: "Next Level Business Consulting | Digital Marketing, Web Development & Finance",
+    description: "Personalized one-on-one business consulting for Latino entrepreneurs. Expert guidance in marketing, web development, and financial planning. Bilingual services.",
     siteName: "Next Level Business Consulting",
     images: "/Logo.jpg",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Next Level Business Consulting | Bilingual Consulting Experts",
-    description: "Empowering Latino businesses through technology, strategy, and finance.",
+    title: "Next Level Business Consulting | Bilingual Business Experts",
+    description: "Empowering Latino entrepreneurs with personalized consulting in marketing, web development, and finance.",
     images: "/Logo.jpg",
   },
   robots: {
@@ -69,15 +75,14 @@ const structuredData = {
   "@type": "ProfessionalService",
   "@id": "https://www.nextlevelbusinessco.com",
   "name": "Next Level Business Consulting",
-  "description": "Integral business consulting for Latinos in the USA and Latin America. Specializing in Marketing, Web Development, Finance, and Strategy. Services available in English and Spanish.",
+  "description": "Expert business consulting for Latino entrepreneurs in the USA and Latin America. Specializing in Digital Marketing, Web Development, Financial Advisory, and Business Strategy. Bilingual services in English and Spanish.",
   "url": "https://www.nextlevelbusinessco.com",
-  "logo": "/logo.jpg",
-  "image": "/Logo.jpg",
+  "logo": "https://www.nextlevelbusinessco.com/Logo.jpg",
+  "image": "https://www.nextlevelbusinessco.com/Logo.jpg",
+  "telephone": "+1-000-000-0000",
   "address": {
     "@type": "PostalAddress",
-    "addressCountry": "US",
-    "addressLocality": "United States",
-    "description": "Serving clients nationwide and across Latin America."
+    "addressCountry": "US"
   },
   "areaServed": [
     {
@@ -94,9 +99,43 @@ const structuredData = {
     },
     {
       "@type": "Country",
-      "name": "Latin America"
+      "name": "Argentina"
+    },
+    {
+      "@type": "Country",
+      "name": "Peru"
     }
   ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Business Consulting Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Digital Marketing Consulting",
+          "description": "Strategic marketing, SEO, social media management, and lead generation for small businesses."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Web Development Services",
+          "description": "Custom website design, development, SEO optimization, and maintenance."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Financial Advisory",
+          "description": "Business financial planning, credit repair, cash flow management, and accounting."
+        }
+      }
+    ]
+  },
   "knowsLanguage": ["en", "es"],
   "sameAs": [
     "https://www.instagram.com/nextlevelbusinessco/",
