@@ -121,8 +121,8 @@ const HeroCarousel = () => {
         ))}
       </div>
 
-      <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center gap-4 px-4 sm:px-6 lg:gap-8 lg:px-8">
-        <div className="w-full max-w-xl flex-shrink-0 py-20 md:py-0 lg:max-w-2xl">
+<div className="relative z-10 mx-auto flex h-full max-w-7xl items-center gap-4 px-4 pt-24 sm:px-6 lg:gap-8 lg:px-8">
+          <div className="w-full max-w-xl flex-shrink-0 lg:max-w-2xl">
           <h1 className="text-2xl font-semibold leading-tight tracking-tight sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl xl:leading-[1.05] xl:tracking-[0.02em]">
             {t.hero.title}
           </h1>
