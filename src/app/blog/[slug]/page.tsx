@@ -118,11 +118,10 @@ export default async function BlogPostPage({ params }: Props) {
 
               {/* Call to Action */}
               <div className="mt-12 pt-8 border-t border-blue-800/50">
-                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-teal-600 via-teal-500 to-emerald-500 p-8 md:p-10 shadow-xl">
-                  <div className="absolute top-0 right-0 -mt-4 -mr-4 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
-                  <div className="absolute bottom-0 left-0 -mb-4 -ml-4 h-24 w-24 rounded-full bg-white/10 blur-xl" />
+                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-800 via-blue-700 to-blue-600 p-8 md:p-10 shadow-xl">
+                  <div className="absolute top-0 right-0 -mt-4 -mr-4 h-32 w-32 rounded-full bg-teal-500/20 blur-2xl" />
+                  <div className="absolute bottom-0 left-0 -mb-4 -ml-4 h-24 w-24 rounded-full bg-teal-500/20 blur-xl" />
                   <div className="relative z-10 text-center">
-                    <span className="inline-block mb-4 text-4xl">📊</span>
                     <h3 className="text-2xl md:text-3xl font-serif font-bold text-white mb-4">
                       ¿Necesitas ayuda con tu contabilidad?
                     </h3>
@@ -131,7 +130,7 @@ export default async function BlogPostPage({ params }: Props) {
                     </p>
                     <Link 
                       href="/services/accounting"
-                      className="inline-flex items-center gap-2 bg-white text-teal-600 font-semibold px-8 py-4 rounded-full hover:bg-blue-950 hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+                      className="inline-flex items-center gap-2 bg-teal-500 text-white font-semibold px-8 py-4 rounded-full hover:bg-teal-400 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
                     >
                       Ver Servicio de Contabilidad
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
