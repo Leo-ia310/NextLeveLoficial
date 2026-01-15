@@ -8,9 +8,11 @@ import { blogPosts } from '@/lib/blog-data';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, Clock, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+import { LanguageSwitcher } from '@/components/blog/language-switcher';
 
 type Props = {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ lang?: string }>;
 };
 
 export async function generateStaticParams() {
@@ -169,13 +171,29 @@ function generateFAQSchema() {
   };
 }
 
-export default async function BlogPostPage({ params }: Props) {
+export default async function BlogPostPage({ params, searchParams }: Props) {
   const { slug } = await params;
+  const { lang } = await searchParams;
   
   const postEs = blogPosts.es.posts.find(p => p.slug === slug);
   const postEn = blogPosts.en.posts.find(p => p.slug === slug);
-  const post = postEs || postEn;
-  const isEnglish = !postEs && !!postEn;
+  
+  const hasSpanish = !!postEs;
+  const hasEnglish = !!postEn;
+  
+  let post;
+  let isEnglish = false;
+  
+  if (lang === 'en' && hasEnglish) {
+    post = postEn;
+    isEnglish = true;
+  } else if (lang === 'es' && hasSpanish) {
+    post = postEs;
+    isEnglish = false;
+  } else {
+    post = postEs || postEn;
+    isEnglish = !postEs && !!postEn;
+  }
 
   if (!post) {
     notFound();
@@ -202,16 +220,19 @@ export default async function BlogPostPage({ params }: Props) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
-      <Header />
-      <main className="min-h-screen bg-blue-950 pt-32 pb-20">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <Link 
-            href="/services/blog" 
-            className="inline-flex items-center gap-2 text-teal-400 hover:text-teal-300 transition-colors mb-8 group"
-          >
-            <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
-            {isEnglish ? 'Back to Blog' : 'Volver al Blog'}
-          </Link>
+<Header />
+        <main className="min-h-screen bg-blue-950 pt-32 pb-20">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <div className="flex items-center justify-between mb-8">
+              <Link 
+                href="/services/blog" 
+                className="inline-flex items-center gap-2 text-teal-400 hover:text-teal-300 transition-colors group"
+              >
+                <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
+                {isEnglish ? 'Back to Blog' : 'Volver al Blog'}
+              </Link>
+              <LanguageSwitcher hasSpanish={hasSpanish} hasEnglish={hasEnglish} slug={slug} />
+            </div>
 
           <article className="bg-blue-900/20 backdrop-blur-sm border border-blue-800/50 rounded-3xl overflow-hidden shadow-2xl">
             {/* Hero Image */}
