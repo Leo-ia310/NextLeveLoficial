@@ -172,7 +172,10 @@ function generateFAQSchema() {
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   
-  const post = blogPosts.es.posts.find(p => p.slug === slug) || blogPosts.en.posts.find(p => p.slug === slug);
+  const postEs = blogPosts.es.posts.find(p => p.slug === slug);
+  const postEn = blogPosts.en.posts.find(p => p.slug === slug);
+  const post = postEs || postEn;
+  const isEnglish = !postEs && !!postEn;
 
   if (!post) {
     notFound();
@@ -207,7 +210,7 @@ export default async function BlogPostPage({ params }: Props) {
             className="inline-flex items-center gap-2 text-teal-400 hover:text-teal-300 transition-colors mb-8 group"
           >
             <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
-            Volver al Blog
+            {isEnglish ? 'Back to Blog' : 'Volver al Blog'}
           </Link>
 
           <article className="bg-blue-900/20 backdrop-blur-sm border border-blue-800/50 rounded-3xl overflow-hidden shadow-2xl">
@@ -236,11 +239,11 @@ export default async function BlogPostPage({ params }: Props) {
                 <div className="flex flex-wrap items-center gap-6 mb-12 pb-8 border-b border-blue-800/50 text-blue-200">
                   <div className="flex items-center gap-2">
                     <Calendar className="h-5 w-5 text-teal-500" />
-                    <span>{new Date(post.date).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                    <span>{new Date(post.date).toLocaleDateString(isEnglish ? 'en-US' : 'es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Clock className="h-5 w-5 text-teal-500" />
-                    <span>{post.readTime} de lectura</span>
+                    <span>{post.readTime} {isEnglish ? 'read' : 'de lectura'}</span>
                   </div>
                 </div>
 
@@ -265,16 +268,18 @@ export default async function BlogPostPage({ params }: Props) {
                   <div className="absolute bottom-0 left-0 -mb-4 -ml-4 h-24 w-24 rounded-full bg-teal-500/20 blur-xl" />
                   <div className="relative z-10 text-center">
                     <h3 className="text-2xl md:text-3xl font-serif font-bold text-white mb-4">
-                      ¿Necesitas ayuda con tu contabilidad?
+                      {isEnglish ? 'Need help with your accounting?' : '¿Necesitas ayuda con tu contabilidad?'}
                     </h3>
                     <p className="text-white/90 text-lg mb-6 max-w-xl mx-auto">
-                      Deja que nuestros expertos se encarguen de tus finanzas mientras tú te enfocas en hacer crecer tu negocio.
+                      {isEnglish 
+                        ? 'Let our experts handle your finances while you focus on growing your business.'
+                        : 'Deja que nuestros expertos se encarguen de tus finanzas mientras tú te enfocas en hacer crecer tu negocio.'}
                     </p>
                     <Link 
                       href="/services/accounting"
                       className="inline-flex items-center gap-2 bg-teal-500 text-white font-semibold px-8 py-4 rounded-full hover:bg-teal-400 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
                     >
-                      Ver Servicio de Contabilidad
+                      {isEnglish ? 'View Accounting Service' : 'Ver Servicio de Contabilidad'}
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                       </svg>
