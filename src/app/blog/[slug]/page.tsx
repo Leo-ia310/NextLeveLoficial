@@ -89,28 +89,18 @@ export default async function BlogPostPage({ params }: Props) {
               </div>
             </div>
 
-            {/* Post Info */}
-            <div className="p-8 md:p-12">
-              <div className="flex flex-wrap items-center gap-6 mb-12 pb-8 border-b border-blue-800/50 text-blue-200">
-                <div className="flex items-center gap-2">
-                  <Image
-                    src={post.author.avatar}
-                    alt={post.author.name}
-                    width={40}
-                    height={40}
-                    className="rounded-full ring-2 ring-teal-500/20"
-                  />
-                  <span className="font-medium text-white">{post.author.name}</span>
+              {/* Post Info */}
+              <div className="p-8 md:p-12">
+                <div className="flex flex-wrap items-center gap-6 mb-12 pb-8 border-b border-blue-800/50 text-blue-200">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-5 w-5 text-teal-500" />
+                    <span>{new Date(post.date).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Clock className="h-5 w-5 text-teal-500" />
+                    <span>{post.readTime} de lectura</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Calendar className="h-5 w-5 text-teal-500" />
-                  <span>{new Date(post.date).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Clock className="h-5 w-5 text-teal-500" />
-                  <span>{post.readTime} de lectura</span>
-                </div>
-              </div>
 
               {/* Content */}
               <div 
