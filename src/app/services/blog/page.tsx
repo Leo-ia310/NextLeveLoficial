@@ -397,24 +397,12 @@ export default function BlogPage() {
                   </>
                 )}
               </CardContent>
-              <CardFooter className="flex items-center justify-between px-6 pb-6 pt-4 border-t border-blue-800/50">
-                <div className="flex items-center gap-3">
-                  <Image
-                    src={post.author.avatar}
-                    alt={post.author.name}
-                    width={36}
-                    height={36}
-                    className="rounded-full ring-2 ring-teal-500/20"
-                  />
-                  <div className="text-sm">
-                    <p className="font-semibold text-white">{post.author.name}</p>
+<CardFooter className="flex items-center justify-end px-6 pb-6 pt-4 border-t border-blue-800/50">
+                  <div className="flex items-center gap-1.5 text-sm text-blue-300">
+                    <Clock className="h-4 w-4" />
+                    {post.readTime}
                   </div>
-                </div>
-                <div className="flex items-center gap-1.5 text-sm text-blue-300">
-                  <Clock className="h-4 w-4" />
-                  {post.readTime}
-                </div>
-              </CardFooter>
+                </CardFooter>
             </Card>
           ))}
         </div>
