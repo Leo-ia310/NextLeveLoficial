@@ -104,7 +104,7 @@ export default async function BlogPostPage({ params }: Props) {
 
               {/* Content */}
               <div 
-                className="prose prose-invert prose-teal max-w-none 
+                className="text-white prose prose-invert prose-teal max-w-none 
                 prose-headings:font-serif prose-headings:text-white prose-headings:mb-6 prose-headings:mt-10
                 prose-p:text-white prose-p:leading-relaxed prose-p:text-lg prose-p:text-justify prose-p:mb-6
                 prose-li:text-white prose-li:mb-2
