@@ -78,15 +78,15 @@ export const blogPosts: Record<string, Record<string, Post[]>> = {
         image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1920&q=80',
         youtubeId: null,
         category: 'finanzas',
-        tags: ['bookkeeping', 'contabilidad', 'finanzas', 'carrera'],
+        tags: ['bookkeeping', 'que es bookkeeping', 'teneduría de libros', 'contabilidad', 'finanzas', 'carrera', 'bookkeeper', 'contador', 'registro contable'],
         date: '2025-01-10',
         readTime: '8 min',
         author: {
           name: 'María Fernández',
           avatar: 'https://randomuser.me/api/portraits/women/44.jpg',
         },
-        seoTitle: '¿Qué es Bookkeeping? Guía Completa 2026 | Next Level',
-        seoDescription: 'Aprende qué es el bookkeeping, qué hacen los tenedores de libros, cuánto ganan y la diferencia con la contabilidad.'
+        seoTitle: '¿Qué es Bookkeeping? Guía Completa 2026 | Teneduría de Libros',
+        seoDescription: 'Descubre qué es el bookkeeping (teneduría de libros), qué hace un bookkeeper, cuánto ganan y la diferencia con contabilidad. Guía completa para empezar en esta carrera.'
       }
     ]
   },
@@ -119,15 +119,15 @@ export const blogPosts: Record<string, Record<string, Post[]>> = {
         image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1920&q=80',
         youtubeId: null,
         category: 'finanzas',
-        tags: ['bookkeeping', 'accounting', 'finance'],
+        tags: ['bookkeeping', 'what is bookkeeping', 'accounting', 'finance', 'bookkeeper', 'financial records', 'small business accounting'],
         date: '2025-01-10',
         readTime: '7 min',
         author: {
           name: 'Maria Fernandez',
           avatar: 'https://randomuser.me/api/portraits/women/44.jpg',
         },
-        seoTitle: 'What is Bookkeeping? Complete Guide 2026 | Next Level',
-        seoDescription: 'Learn the importance of bookkeeping for your business, main methods, and differences with accounting.'
+        seoTitle: 'What is Bookkeeping? Complete Guide 2026 | Financial Records',
+        seoDescription: 'Learn what bookkeeping is, what bookkeepers do, how much they earn, and the difference with accounting. Complete guide to start this career.'
       }
     ]
   }
