@@ -99,10 +99,10 @@ export const blogPosts: Record<string, Record<string, Post[]>> = {
         seoTitle: 'Tendencias Empresariales 2025 | Next Level Business',
         seoDescription: 'Explora las tendencias clave para el 2025: automatización, sostenibilidad y análisis de datos.'
       },
-      {
-        id: 4,
-        title: '¿Qué es Bookkeeping? Una Introducción a la Contabilidad',
-        slug: 'que-es-el-bookkeeping',
+        {
+          id: 4,
+          title: '¿Qué es Bookkeeping?',
+          slug: 'que-es-el-bookkeeping',
         excerpt: 'Conoce más sobre lo que hacen los bookkeepers (tenedores de libros) y cómo empezar en esta carrera.',
         content: `
           <p>Los <strong>bookkeepers</strong> (o tenedores de libros) gestionan las cuentas financieras de una empresa, asegurándose de que sean precisas y fáciles de revisar. Su trabajo desempeña un papel importante en el funcionamiento de una empresa exitosa.</p>
