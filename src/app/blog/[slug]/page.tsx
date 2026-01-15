@@ -105,12 +105,14 @@ export default async function BlogPostPage({ params }: Props) {
               {/* Content */}
               <div 
                 className="prose prose-invert prose-teal max-w-none 
-                prose-headings:font-serif prose-headings:!text-white prose-headings:mb-6 prose-headings:mt-10
-                prose-p:!text-white prose-p:leading-relaxed prose-p:text-lg prose-p:text-justify prose-p:mb-6
-                prose-li:!text-white prose-li:mb-2 prose-strong:!text-teal-400
-                prose-ul:my-6 prose-ul:list-disc prose-ul:pl-6 prose-ol:my-6 prose-ol:list-decimal prose-ol:pl-6 prose-blockquote:my-8
-                [&_*]:!text-white [&_strong]:!text-teal-400
-                [&_h3]:mt-12 [&_h3]:mb-6"
+                prose-headings:font-serif prose-headings:text-white prose-headings:mb-6 prose-headings:mt-10
+                prose-p:text-white prose-p:leading-relaxed prose-p:text-lg prose-p:text-justify prose-p:mb-6
+                prose-li:text-white prose-li:mb-2
+                prose-strong:text-teal-400
+                [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-6 [&_ul]:marker:text-teal-500
+                [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:my-6 [&_ol]:marker:text-teal-500
+                [&_blockquote]:border-l-4 [&_blockquote]:border-teal-500 [&_blockquote]:pl-6 [&_blockquote]:italic [&_blockquote]:my-8
+                [&_h3]:mt-12 [&_h3]:mb-6 [&_h3]:text-2xl [&_h3]:font-bold"
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
 
