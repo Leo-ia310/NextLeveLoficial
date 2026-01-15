@@ -6,18 +6,24 @@ import Header from '@/components/sections/header';
 import Footer from '@/components/sections/footer';
 import { blogPosts } from '@/lib/blog-data';
 import { Badge } from '@/components/ui/badge';
-import { Calendar, Clock, User, ArrowLeft } from 'lucide-react';
+import { Calendar, Clock, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 
-// Usaremos un componente cliente para el contenido traducido si es necesario, 
-// pero para SEO usaremos generateMetadata que es servidor.
-
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
+export async function generateStaticParams() {
+  const allSlugs = [
+    ...blogPosts.es.posts.map(p => ({ slug: p.slug })),
+    ...blogPosts.en.posts.map(p => ({ slug: p.slug })),
+  ];
+  const uniqueSlugs = Array.from(new Set(allSlugs.map(s => s.slug))).map(slug => ({ slug }));
+  return uniqueSlugs;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = params;
+  const { slug } = await params;
   
   // Buscamos en ambos idiomas para la metadata
   const postEs = blogPosts.es.posts.find(p => p.slug === slug);
@@ -37,8 +43,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function BlogPostPage({ params }: Props) {
-  const { slug } = params;
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
   
   // Por ahora, como no tenemos un hook de idioma en el servidor fácilmente sin cookies,
   // intentaremos encontrar el post. En una app real usaríamos i18n routing.
