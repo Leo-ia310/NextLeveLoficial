@@ -118,7 +118,7 @@ export default async function BlogPostPage({ params }: Props) {
 
               {/* Call to Action */}
               <div className="mt-12 pt-8 border-t border-blue-800/50">
-                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-800 via-blue-700 to-blue-600 p-8 md:p-10 shadow-xl">
+                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-blue-800 p-8 md:p-10 shadow-xl">
                   <div className="absolute top-0 right-0 -mt-4 -mr-4 h-32 w-32 rounded-full bg-teal-500/20 blur-2xl" />
                   <div className="absolute bottom-0 left-0 -mb-4 -ml-4 h-24 w-24 rounded-full bg-teal-500/20 blur-xl" />
                   <div className="relative z-10 text-center">
