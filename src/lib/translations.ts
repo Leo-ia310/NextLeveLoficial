@@ -14,9 +14,10 @@ export const translations = {
     },
       
     // Hero
-    hero: {
-      badge: 'Next Level · BUSINESS CONSULTING',
-      title: 'Desarrollo de Negocios, Contabilidad, Marketing Digital y Ventas',
+hero: {
+badge: 'Next Level Consulting · BUSINESS CONSULTING',
+title: 'Desarrollo de Negocios, Contabilidad, Marketing Digital y Ventas',
+
       slide1: {
         category: 'MARKETING DIGITAL: CRECIMIENTO, POSICIONAMIENTO Y GENERACIÓN DE LEADS',
         description: 'Impulsamos tu negocio con estrategias de marketing innovadoras y efectivas para el mercado latino.',
@@ -77,11 +78,12 @@ export const translations = {
       valuesTitle: 'Valores',
     },
     // About
-    about: {
-      badge: 'Nosotros',
-      title: 'Sobre',
-      titleAccent: 'Nosotros',
-      description: 'Next Level Business Consulting LLC fue fundada por Didier Alemán, CEO y migrante nicaragüense con más de 25 años de experiencia internacional en el sector privado y público. Su misión es impulsar el crecimiento de la comunidad latina en Estados Unidos mediante soluciones estratégicas y efectivas. Con sede en Colorado y clientes en todo el país, ofrecemos acompañamiento en español e inglés, enfocado especialmente en pequeñas y medianas empresas. Nuestro equipo está formado por profesionales de diferentes sectores que garantiza un asesoría integral. En Next Level ayudamos a que los negocios crezcan con propósito, estructura y visión.',
+      about: {
+        badge: 'Nosotros',
+        title: 'Sobre',
+        titleAccent: 'Nosotros',
+        description: 'Next Level Consulting (Next Level Business Consulting LLC) fue fundada por Didier Alemán, CEO y migrante nicaragüense con más de 25 años de experiencia internacional en el sector privado y público. Su misión es impulsar el crecimiento de la comunidad latina en Estados Unidos mediante soluciones estratégicas y efectivas. Con sede en Colorado y clientes en todo el país, ofrecemos acompañamiento en español e inglés, enfocado especialmente en pequeñas y medianas empresas. Nuestro equipo está formado por profesionales de diferentes sectores que garantiza un asesoría integral. En Next Level Consulting ayudamos a que los negocios crezcan con propósito, estructura y visión.',
+
       stats: {
         years: {
           label: 'Clientes',
@@ -551,8 +553,9 @@ export const translations = {
   },
 
 
-    footer: {
-      tagline: 'Consultoría empresarial especializada en marketing, finanzas y contabilidad con foco en resultados y crecimiento sostenible.',
+      footer: {
+        tagline: 'Next Level Consulting: Consultoría empresarial especializada en marketing, finanzas y contabilidad con foco en resultados y crecimiento sostenible.',
+
       navigation: 'NAVEGACIÓN',
       navItems: ['Home', 'Nosotros', 'Servicios', 'Casos de Éxito', 'Contacto', 'Blog'],
       contactTitle: 'CONTACTO',
@@ -573,9 +576,10 @@ export const translations = {
       quote: 'FREE CONSULTATION',
     },
     // Hero
-    hero: {
-      badge: 'Next Level · BUSINESS CONSULTING',
-      title: 'Business Development, Bookkeeping, Marketing & Sales',
+hero: {
+badge: 'Next Level Consulting · BUSINESS CONSULTING',
+title: 'Business Development, Bookkeeping, Marketing & Sales',
+
       slide1: {
         category: 'MARKETING: DIGITAL MARKETING, LEAD GENERATION, MARKETING STRATEGY',
         description: 'We boost your business with innovative and effective marketing strategies.',
@@ -638,11 +642,12 @@ export const translations = {
       valuesTitle: 'Values',
     },
     // About
-    about: {
-      badge: 'About Us',
-      title: 'About',
-      titleAccent: 'Us',
-      description: 'Next Level Business Consulting LLC was founded by Didier Alemán, CEO and Nicaraguan immigrant with over 25 years of international experience in the private and public sectors. Its mission is to drive the growth of the Latino community in the United States through strategic and effective solutions. Headquartered in Colorado and serving clients nationwide, we offer support in both Spanish and English, with a focus on small and medium-sized businesses. Our team comprises professionals from diverse backgrounds, ensuring comprehensive consulting services. At Next Level, we help businesses grow with purpose, structure, and vision.',
+about: {
+badge: 'About Us',
+title: 'About',
+titleAccent: 'Us',
+description: 'Next Level Consulting (Next Level Business Consulting LLC) was founded by Didier Alemán, CEO and Nicaraguan immigrant with over 25 years of international experience in the private and public sectors. Its mission is to drive the growth of the Latino community in the United States through strategic and effective solutions. Headquartered in Colorado and serving clients nationwide, we offer support in both Spanish and English, with a focus on small and medium-sized businesses. Our team comprises professionals from diverse backgrounds, ensuring comprehensive consulting services. At Next Level Consulting, we help businesses grow with purpose, structure, and vision.',
+
       stats: {
         years: {
           label: 'Clients',
@@ -1112,7 +1117,7 @@ export const translations = {
     },
     // Footer
     footer: {
-      tagline: 'Business consulting specialized in marketing, finance and accounting with focus on results and sustainable growth.',
+      tagline: 'Next Level Consulting: Business consulting specialized in marketing, finance and accounting with focus on results and sustainable growth.',
       navigation: 'NAVIGATION',
       navItems: ['Home', 'About Us', 'Services', 'Success Cases', 'Contact', 'Blog'],
       contactTitle: 'CONTACT',
