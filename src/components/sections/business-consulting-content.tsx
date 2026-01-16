@@ -65,10 +65,10 @@ export default function BusinessConsultingContent() {
               </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <a
-                    href="/#contact"
+                    href="/#contacto"
                     onClick={(e) => {
                       e.preventDefault();
-                      window.location.href = '/#contact';
+                      window.location.href = '/#contacto';
                       setTimeout(() => {
                         const element = document.getElementById('contact');
                         if (element) element.scrollIntoView({ behavior: 'smooth' });
@@ -80,7 +80,7 @@ export default function BusinessConsultingContent() {
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </a>
               <Link
-                href="/#services"
+                href="/#servicios"
                 className="inline-flex items-center justify-center px-8 py-4 border-2 border-white text-white font-bold rounded-lg hover:bg-white/10 transition-colors"
               >
                 {bc.viewOurServices}
@@ -140,10 +140,10 @@ export default function BusinessConsultingContent() {
                 {bc.readyDescription}
               </p>
                 <a
-                  href="/#contact"
+                  href="/#contacto"
                   onClick={(e) => {
                     e.preventDefault();
-                    window.location.href = '/#contact';
+                    window.location.href = '/#contacto';
                     setTimeout(() => {
                       const element = document.getElementById('contact');
                       if (element) element.scrollIntoView({ behavior: 'smooth' });
