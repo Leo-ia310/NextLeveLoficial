@@ -1157,15 +1157,24 @@ description: 'Next Level Consulting (Next Level Business Consulting LLC) was fou
       readyDescription: "Schedule a free consultation with our business consultants today. We'll analyze your needs and create a customized consulting plan for your success.",
       startFreeConsultation: "Start Your Free Consultation",
       benefits: [
-        'Free initial consultation',
-        'Personalized business strategies',
-        'Bilingual consultants (English & Spanish)',
-        'Proven track record with 100+ clients',
-        'Results-driven approach',
-        'Affordable consulting packages',
-      ],
+          'Free initial consultation',
+          'Personalized business strategies',
+          'Bilingual consultants (English & Spanish)',
+          'Proven track record with 100+ clients',
+          'Results-driven approach',
+          'Affordable consulting packages',
+        ],
+      },
+      footer: {
+        tagline: 'Next Level Consulting: Business consulting specializing in marketing, finance, and accounting with a focus on results and sustainable growth.',
+        navigation: 'NAVIGATION',
+        navItems: ['Home', 'About Us', 'Services', 'Success Cases', 'Contact', 'Blog'],
+        contactTitle: 'CONTACT',
+        socialTitle: 'SOCIAL',
+        copyright: '© 2026 Next Level Business Consulting. All rights reserved',
+        developer: 'Developed by NextLevel',
+      },
     },
-  },
-};
+  };
 
 export type TranslationKey = keyof typeof translations.es;
