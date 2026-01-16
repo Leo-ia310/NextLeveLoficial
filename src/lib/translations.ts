@@ -567,14 +567,13 @@ title: 'Business Consulting: Desarrollo de Negocios, Contabilidad, Marketing y V
       readyTitle: "¿Listo para transformar tu negocio?",
       readyDescription: "Agenda una consulta gratuita con nuestros consultores de negocios hoy. Analizaremos tus necesidades y crearemos un plan de consultoría personalizado para tu éxito.",
       startFreeConsultation: "Iniciar Tu Consulta Gratuita",
-      benefits: [
-        'Consulta inicial gratuita',
-        'Estrategias de negocio personalizadas',
-        'Consultores bilingües (Inglés y Español)',
-        'Historial comprobado con más de 100 clientes',
-        'Enfoque orientado a resultados',
-        'Paquetes de consultoría asequibles',
-      ],
+        benefits: [
+          'Consulta inicial gratuita',
+          'Estrategias de negocio personalizadas',
+          'Consultores bilingües (Inglés y Español)',
+          'Enfoque orientado a resultados',
+          'Paquetes de consultoría asequibles',
+        ],
     },
 
 
@@ -1156,14 +1155,13 @@ description: 'Next Level Consulting (Next Level Business Consulting LLC) was fou
       readyTitle: "Ready to Transform Your Business?",
       readyDescription: "Schedule a free consultation with our business consultants today. We'll analyze your needs and create a customized consulting plan for your success.",
       startFreeConsultation: "Start Your Free Consultation",
-      benefits: [
-          'Free initial consultation',
-          'Personalized business strategies',
-          'Bilingual consultants (English & Spanish)',
-          'Proven track record with 100+ clients',
-          'Results-driven approach',
-          'Affordable consulting packages',
-        ],
+        benefits: [
+            'Free initial consultation',
+            'Personalized business strategies',
+            'Bilingual consultants (English & Spanish)',
+            'Results-driven approach',
+            'Affordable consulting packages',
+          ],
       },
       footer: {
         tagline: 'Next Level Consulting: Business consulting specializing in marketing, finance, and accounting with a focus on results and sustainable growth.',
