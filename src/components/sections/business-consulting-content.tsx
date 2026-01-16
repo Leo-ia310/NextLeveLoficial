@@ -15,7 +15,7 @@ export default function BusinessConsultingContent() {
       icon: TrendingUp,
       title: language === 'es' ? 'Consultoría de Marketing' : 'Marketing Consulting',
       description: language === 'es' ? 'Marketing digital estratégico, SEO, gestión de redes sociales y generación de leads para hacer crecer su negocio.' : 'Strategic digital marketing, SEO, social media management, and lead generation to grow your business.',
-      href: '/services/marketing',
+      href: '/services/marketing', 
     },
     {
       icon: DollarSign,
