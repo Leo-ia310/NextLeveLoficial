@@ -916,7 +916,7 @@ description: 'Next Level Consulting (Next Level Business Consulting LLC) was fou
           website: 'https://thinkwellagency.com/',
           photo: 'https://indigo-donkey-643720.hostingersite.com/wp-content/uploads/2025/10/Creativity-agency-thinkwell-logo2-1536x735.png',
           quote: 'Receiving support in strategy and finance gives me greater clarity to plan and manage my business effectively.',
-          category: 'finance',
+          category: 'finance', 
         },   
 
       ],
