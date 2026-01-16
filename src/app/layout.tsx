@@ -7,7 +7,7 @@ import { LanguageProvider } from "@/contexts/language-context";
 import { Analytics } from "@vercel/analytics/react";
 
 export const metadata: Metadata = {
-  title: "Business Consulting Services | Next Level Consulting - Expert Business Consultants",
+  title: "Next Level Consulting | Business Consulting Services for Small Businesses",
   description: "Professional business consulting services for small businesses and entrepreneurs. Expert business consultants specializing in marketing, finance, accounting, and strategy. Free consultation available.",
   keywords: [
     "business consulting",
