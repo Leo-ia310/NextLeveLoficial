@@ -63,14 +63,22 @@ export default function BusinessConsultingContent() {
             <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
               {bc.description}
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/#contact"
-                className="inline-flex items-center justify-center px-8 py-4 bg-[#d9a53f] text-[#041b45] font-bold rounded-lg hover:bg-[#c49535] transition-colors"
-              >
-                {bc.getFreeConsultation}
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Link>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a
+                  href="/#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.location.href = '/#contact';
+                    setTimeout(() => {
+                      const element = document.getElementById('contact');
+                      if (element) element.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                  }}
+                  className="inline-flex items-center justify-center px-8 py-4 bg-[#d9a53f] text-[#041b45] font-bold rounded-lg hover:bg-[#c49535] transition-colors cursor-pointer"
+                >
+                  {bc.getFreeConsultation}
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </a>
               <Link
                 href="/#services"
                 className="inline-flex items-center justify-center px-8 py-4 border-2 border-white text-white font-bold rounded-lg hover:bg-white/10 transition-colors"
@@ -131,13 +139,21 @@ export default function BusinessConsultingContent() {
             <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
               {bc.readyDescription}
             </p>
-            <Link
-              href="/#contact"
-              className="inline-flex items-center justify-center px-8 py-4 bg-[#d9a53f] text-[#041b45] font-bold rounded-lg hover:bg-[#c49535] transition-colors"
-            >
-              {bc.startFreeConsultation}
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Link>
+              <a
+                href="/#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.location.href = '/#contact';
+                  setTimeout(() => {
+                    const element = document.getElementById('contact');
+                    if (element) element.scrollIntoView({ behavior: 'smooth' });
+                  }, 100);
+                }}
+                className="inline-flex items-center justify-center px-8 py-4 bg-[#d9a53f] text-[#041b45] font-bold rounded-lg hover:bg-[#c49535] transition-colors cursor-pointer"
+              >
+                {bc.startFreeConsultation}
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </a>
           </div>
         </div>
       </section>
