@@ -15,8 +15,8 @@ export const translations = {
       
     // Hero
 hero: {
-badge: 'Next Level Consulting · BUSINESS CONSULTING',
-title: 'Desarrollo de Negocios, Contabilidad, Marketing Digital y Ventas',
+badge: 'BUSINESS CONSULTING · Next Level Consulting',
+title: 'Business Consulting: Desarrollo de Negocios, Contabilidad, Marketing y Ventas',
 
       slide1: {
         category: 'MARKETING DIGITAL: CRECIMIENTO, POSICIONAMIENTO Y GENERACIÓN DE LEADS',
@@ -577,8 +577,8 @@ title: 'Desarrollo de Negocios, Contabilidad, Marketing Digital y Ventas',
     },
     // Hero
 hero: {
-badge: 'Next Level Consulting · BUSINESS CONSULTING',
-title: 'Business Development, Bookkeeping, Marketing & Sales',
+badge: 'BUSINESS CONSULTING · Next Level Consulting',
+title: 'Business Consulting: Business Development, Bookkeeping, Marketing & Sales',
 
       slide1: {
         category: 'MARKETING: DIGITAL MARKETING, LEAD GENERATION, MARKETING STRATEGY',
