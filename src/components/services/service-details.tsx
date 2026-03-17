@@ -384,11 +384,11 @@ const detailsData = {
             period: '/mes',
             description: 'Ideal para freelancers',
             features: [
-            'Clasificación mensual de ingresos y gastos',
-            'Conciliación bancaria mensual',
-            'Estados mensuales de pérdidas y ganancias (P&L)',
-            'Soporte por correo electrónico',
-          ],
+              'Clasificación mensual de ingresos y gastos',
+              'Conciliación bancaria mensual',
+              'Estados mensuales de pérdidas y ganancias (P&L)',
+              'Soporte por correo electrónico',
+            ],
             icon: Shield,
           },
           {
@@ -413,12 +413,12 @@ const detailsData = {
             period: '/mes',
             description: 'Solución completa para empresas grandes',
             features: [
-            'Clasificación mensual de ingresos y gastos',
-            'Conciliación bancaria mensual',
-            'Estados mensuales de pérdidas y ganancias (P&L)',
-            'Consultoría empresarial mensual basada en las necesidades de tu negocio para impulsar el crecimiento y la optimización',
-            'Gestión de nómina para hasta 10 empleados ($5 por empleado adicional)',
-          ],
+              'Clasificación mensual de ingresos y gastos',
+              'Conciliación bancaria mensual',
+              'Estados mensuales de pérdidas y ganancias (P&L)',
+              'Consultoría empresarial mensual basada en las necesidades de tu negocio para impulsar el crecimiento y la optimización',
+              'Gestión de nómina para hasta 10 empleados ($5 por empleado adicional)',
+            ],
             icon: Crown,
           },
         ],
@@ -1002,169 +1002,169 @@ const detailsData = {
     },
   },
   webDevelopment: {
-  es: {
-    methodology: {
-      title: 'Nuestra Metodología',
-      steps: [
-        'Análisis del sitio web actual',
-        'Identificación de necesidades de mantenimiento y SEO',
-        'Diseño de mejoras y optimizaciones',
-        'Implementación de cambios y actualizaciones',
-        'Monitoreo continuo y soporte post-lanzamiento',
-      ],
+    es: {
+      methodology: {
+        title: 'Nuestra Metodología',
+        steps: [
+          'Análisis del sitio web actual',
+          'Identificación de necesidades de mantenimiento y SEO',
+          'Diseño de mejoras y optimizaciones',
+          'Implementación de cambios y actualizaciones',
+          'Monitoreo continuo y soporte post-lanzamiento',
+        ],
+      },
+      benefits: {
+        title: 'Beneficios',
+        items: [
+          'Mejora en el posicionamiento en motores de búsqueda',
+          'Sitio web más rápido y eficiente',
+          'Mayor visibilidad y tráfico orgánico',
+          'Reducción de costos de mantenimiento a largo plazo',
+        ],
+      },
+      whatWeOffer: {
+        title: 'Qué Incluye',
+        items: [
+          'Auditoría SEO completa',
+          'Optimización de velocidad y rendimiento',
+          'Mantenimiento y actualizaciones regulares',
+          'Mejoras en UX/UI para mejor conversión',
+          'Integración de herramientas de análisis',
+          'Soporte técnico continuo',
+        ],
+      },
+      packages: {
+        title: 'Nuestros Paquetes',
+        items: [
+          {
+            name: 'Torre',
+            price: '$499',
+            period: '/mes',
+            description: 'Ideal para mantenimiento básico y SEO inicial',
+            features: [
+              'Auditoría SEO básica',
+              'Optimización de 1-2 páginas clave',
+              'Mantenimiento mensual',
+              'Soporte por email',
+            ],
+            icon: Code,
+          },
+          {
+            name: 'Rey',
+            price: '$999',
+            period: '/mes',
+            description: 'Perfecto para mejoras SEO y mantenimiento avanzado',
+            features: [
+              'Auditoría SEO completa',
+              'Optimización de múltiples páginas',
+              'Mejoras en velocidad y UX',
+              'Integración de herramientas de análisis',
+              'Mantenimiento quincenal',
+              'Soporte prioritario',
+            ],
+            icon: Code,
+            popular: true,
+          },
+          {
+            name: 'Reina',
+            price: '$1,999',
+            period: '/mes',
+            description: 'Solución completa para desarrollo y SEO premium',
+            features: [
+              'Desarrollo personalizado de nuevas funcionalidades',
+              'Optimización SEO avanzada y estrategia',
+              'Mantenimiento semanal y monitoreo 24/7',
+              'Integración con APIs y herramientas externas',
+              'Capacitación en herramientas SEO',
+              'Soporte dedicado y consultoría',
+            ],
+            icon: Code,
+          },
+        ],
+      },
     },
-    benefits: {
-      title: 'Beneficios',
-      items: [
-        'Mejora en el posicionamiento en motores de búsqueda',
-        'Sitio web más rápido y eficiente',
-        'Mayor visibilidad y tráfico orgánico',
-        'Reducción de costos de mantenimiento a largo plazo',
-      ],
-    },
-    whatWeOffer: {
-      title: 'Qué Incluye',
-      items: [
-        'Auditoría SEO completa',
-        'Optimización de velocidad y rendimiento',
-        'Mantenimiento y actualizaciones regulares',
-        'Mejoras en UX/UI para mejor conversión',
-        'Integración de herramientas de análisis',
-        'Soporte técnico continuo',
-      ],
-    },
-    packages: {
-      title: 'Nuestros Paquetes',
-      items: [
-        {
-          name: 'Torre',
-          price: '$499',
-          period: '/mes',
-          description: 'Ideal para mantenimiento básico y SEO inicial',
-          features: [
-            'Auditoría SEO básica',
-            'Optimización de 1-2 páginas clave',
-            'Mantenimiento mensual',
-            'Soporte por email',
-          ],
-          icon: Code, 
-        },
-        {
-          name: 'Rey',
-          price: '$999',
-          period: '/mes',
-          description: 'Perfecto para mejoras SEO y mantenimiento avanzado',
-          features: [
-            'Auditoría SEO completa',
-            'Optimización de múltiples páginas',
-            'Mejoras en velocidad y UX',
-            'Integración de herramientas de análisis',
-            'Mantenimiento quincenal',
-            'Soporte prioritario',
-          ],
-          icon: Code,
-          popular: true,
-        },
-        {
-          name: 'Reina',
-          price: '$1,999',
-          period: '/mes',
-          description: 'Solución completa para desarrollo y SEO premium',
-          features: [
-            'Desarrollo personalizado de nuevas funcionalidades',
-            'Optimización SEO avanzada y estrategia',
-            'Mantenimiento semanal y monitoreo 24/7',
-            'Integración con APIs y herramientas externas',
-            'Capacitación en herramientas SEO',
-            'Soporte dedicado y consultoría',
-          ],
-          icon: Code, 
-        },
-      ],
+    en: {
+      methodology: {
+        title: 'Our Methodology',
+        steps: [
+          'Current website analysis',
+          'Identification of maintenance and SEO needs',
+          'Design of improvements and optimizations',
+          'Implementation of changes and updates',
+          'Continuous monitoring and post-launch support',
+        ],
+      },
+      benefits: {
+        title: 'Benefits',
+        items: [
+          'Improved search engine ranking',
+          'Faster and more efficient website',
+          'Increased visibility and organic traffic',
+          'Long-term maintenance cost reduction',
+        ],
+      },
+      whatWeOffer: {
+        title: 'What\'s Included',
+        items: [
+          'Complete SEO audit',
+          'Speed and performance optimization',
+          'Regular maintenance and updates',
+          'UX/UI improvements for better conversion',
+          'Integration of analytics tools',
+          'Continuous technical support',
+        ],
+      },
+      packages: {
+        title: 'Our Packages',
+        items: [
+          {
+            name: 'Tower',
+            price: '$499',
+            period: '/month',
+            description: 'Ideal for basic maintenance and initial SEO',
+            features: [
+              'Basic SEO audit',
+              'Optimization of 1-2 key pages',
+              'Monthly maintenance',
+              'Email support',
+            ],
+            icon: Code,
+          },
+          {
+            name: 'King',
+            price: '$999',
+            period: '/month',
+            description: 'Perfect for SEO improvements and advanced maintenance',
+            features: [
+              'Complete SEO audit',
+              'Optimization of multiple pages',
+              'Speed and UX improvements',
+              'Integration of analytics tools',
+              'Bi-weekly maintenance',
+              'Priority support',
+            ],
+            icon: Code,
+            popular: true,
+          },
+          {
+            name: 'Queen',
+            price: '$1,999',
+            period: '/month',
+            description: 'Complete solution for premium development and SEO',
+            features: [
+              'Custom development of new features',
+              'Advanced SEO optimization and strategy',
+              'Weekly maintenance and 24/7 monitoring',
+              'Integration with APIs and external tools',
+              'Training in SEO tools',
+              'Dedicated support and consulting',
+            ],
+            icon: Code,
+          },
+        ],
+      },
     },
   },
-  en: {
-    methodology: {
-      title: 'Our Methodology',
-      steps: [
-        'Current website analysis',
-        'Identification of maintenance and SEO needs',
-        'Design of improvements and optimizations',
-        'Implementation of changes and updates',
-        'Continuous monitoring and post-launch support',
-      ],
-    },
-    benefits: {
-      title: 'Benefits',
-      items: [
-        'Improved search engine ranking',
-        'Faster and more efficient website',
-        'Increased visibility and organic traffic',
-        'Long-term maintenance cost reduction',
-      ],
-    },
-    whatWeOffer: {
-      title: 'What\'s Included',
-      items: [
-        'Complete SEO audit',
-        'Speed and performance optimization',
-        'Regular maintenance and updates',
-        'UX/UI improvements for better conversion',
-        'Integration of analytics tools',
-        'Continuous technical support',
-      ],
-    },
-    packages: {
-      title: 'Our Packages',
-      items: [
-        {
-          name: 'Tower',
-          price: '$499',
-          period: '/month',
-          description: 'Ideal for basic maintenance and initial SEO',
-          features: [
-            'Basic SEO audit',
-            'Optimization of 1-2 key pages',
-            'Monthly maintenance',
-            'Email support',
-          ],
-          icon: Code, 
-        },
-        {
-          name: 'King',
-          price: '$999',
-          period: '/month',
-          description: 'Perfect for SEO improvements and advanced maintenance',
-          features: [
-            'Complete SEO audit',
-            'Optimization of multiple pages',
-            'Speed and UX improvements',
-            'Integration of analytics tools',
-            'Bi-weekly maintenance',
-            'Priority support',
-          ],
-          icon: Code, 
-          popular: true,
-        },
-        {
-          name: 'Queen',
-          price: '$1,999',
-          period: '/month',
-          description: 'Complete solution for premium development and SEO',
-          features: [
-            'Custom development of new features',
-            'Advanced SEO optimization and strategy',
-            'Weekly maintenance and 24/7 monitoring',
-            'Integration with APIs and external tools',
-            'Training in SEO tools',
-            'Dedicated support and consulting',
-          ],
-          icon: Code,
-        },
-      ],
-    },
-  },
-},
 };
 
 
@@ -1176,7 +1176,7 @@ const ServiceDetails = ({ serviceType }: ServiceDetailsProps) => {
     <section className="bg-[#041b45] py-16 text-white sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          
+
           {/* Metodología */}
           <div className="rounded-2xl border border-[#009299]/30 bg-[#009299]/10 p-6 backdrop-blur lg:p-8">
             <div className="mb-6 flex items-center gap-3">
@@ -1232,6 +1232,7 @@ const ServiceDetails = ({ serviceType }: ServiceDetailsProps) => {
         </div>
 
         {/* Paquetes */}
+        {/* 
         <div className="mt-12 lg:mt-16">
           <div className="mb-10 text-center">
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
@@ -1244,11 +1245,10 @@ const ServiceDetails = ({ serviceType }: ServiceDetailsProps) => {
               return (
                 <div
                   key={index}
-                  className={`relative rounded-2xl border p-6 backdrop-blur transition-all hover:-translate-y-1 lg:p-8 ${
-                    pkg.popular
+                  className={`relative rounded-2xl border p-6 backdrop-blur transition-all hover:-translate-y-1 lg:p-8 ${pkg.popular
                       ? 'border-[#009299] bg-[#009299]/20 shadow-[0_0_24px_rgba(0,146,153,0.3)]'
                       : 'border-[#009299]/30 bg-[#009299]/10 hover:border-[#009299]/60 hover:bg-[#009299]/15'
-                  }`}
+                    }`}
                 >
                   {pkg.popular && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2">
@@ -1276,11 +1276,10 @@ const ServiceDetails = ({ serviceType }: ServiceDetailsProps) => {
                   </ul>
                   <a
                     href="/#contacto"
-                    className={`block w-full rounded-md py-3 text-center text-xs font-semibold uppercase tracking-[0.25em] transition ${
-                      pkg.popular
+                    className={`block w-full rounded-md py-3 text-center text-xs font-semibold uppercase tracking-[0.25em] transition ${pkg.popular
                         ? 'bg-[#009299] text-white hover:bg-[#009299]/90'
                         : 'border border-[#009299] bg-[#009299]/10 text-[#009299] hover:bg-[#009299] hover:text-white'
-                    }`}
+                      }`}
                   >
                     {language === 'es' ? 'Elegir Plan' : 'Choose Plan'}
                   </a>
@@ -1289,6 +1288,7 @@ const ServiceDetails = ({ serviceType }: ServiceDetailsProps) => {
             })}
           </div>
         </div>
+         */}
       </div>
     </section>
   );
