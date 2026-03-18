@@ -52,7 +52,12 @@ title: 'Business Consulting: Desarrollo de Negocios, Contabilidad, Marketing y V
       cta4: 'Ver Servicio', 
       cta5: 'Ver Servicio', 
       cta6: 'Ver Servicio', 
-      cta7: 'Ver Servicio' 
+      cta7: 'Ver Servicio',
+      slide8: {
+        category: 'TRADUCCIÓN PROFESIONAL DE DOCUMENTOS',
+        description: 'Traducción exacta y profesional entre español e inglés para documentos legales, comerciales y técnicos.',
+      },
+      cta8: 'Ver Servicio'
     },
     // Mission & Vision
     missionVision: {
@@ -148,6 +153,10 @@ title: 'Business Consulting: Desarrollo de Negocios, Contabilidad, Marketing y V
         {
         title: 'Desarrollo Web y SEO',
         description: 'Diseñamos y optimizamos sitios web rápidos, seguros y escalables, brindando mantenimiento continuo y estrategias SEO que impulsan visibilidad y resultados.',
+        },
+        {
+          title: 'Traducción',
+          description: 'Traducción profesional de todo tipo de documentos (legales, comerciales, técnicos) entre español e inglés, garantizando precisión y confidencialidad.',
         }
       ],
     },
@@ -303,6 +312,24 @@ title: 'Business Consulting: Desarrollo de Negocios, Contabilidad, Marketing y V
           "question": "¿Ofrecen consultoría para cambios organizacionales?",
           "answer": "Sí, facilitamos procesos de cambio, como reestructuraciones, fusiones o adopción de nuevas culturas, mediante planes de comunicación, capacitación y gestión de resistencia al cambio."
         }
+      ],
+      translation: [
+        {
+          question: '¿Qué tipo de documentos traducen?',
+          answer: 'Traducimos una amplia gama de documentos, incluyendo contratos legales, manuales técnicos, documentos comerciales, expedientes académicos y correspondencia corporativa.',
+        },
+        {
+          question: '¿Ofrecen traducciones certificadas?',
+          answer: 'Sí, ofrecemos servicios de traducción certificada que son aceptados por instituciones oficiales, gubernamentales y educativas.',
+        },
+        {
+          question: '¿Cuánto tiempo toma completar una traducción?',
+          answer: 'El tiempo de entrega depende de la extensión y complejidad del documento. Documentos estándar (1-3 páginas) suelen entregarse en 24-48 horas. Para proyectos grandes, definimos un cronograma específico.',
+        },
+        {
+          question: '¿Cómo garantizan la calidad y precisión?',
+          answer: 'Nuestras traducciones son realizadas por profesionales bilingües expertos en terminología técnica, legal y de negocios. Además, cada documento pasa por un proceso de revisión y edición antes de la entrega final.',
+        },
       ]
     },
     // Testimonials
@@ -544,7 +571,8 @@ title: 'Business Consulting: Desarrollo de Negocios, Contabilidad, Marketing y V
         operations: 'Gestión de Operaciones',
         technology: 'Tecnologia',
         strategy: 'Estrategia',
-        webDevelopment: 'Desarrollo Web y SEO'
+        webDevelopment: 'Desarrollo Web y SEO',
+        translation: 'Traducción'
       },
       submitNote: 'Al enviar, se abrirá WhatsApp con tu consulta precompletada.',
       submit: 'ENVIAR POR WHATSAPP',
@@ -639,7 +667,12 @@ title: 'Business Consulting: Business Development, Bookkeeping, Marketing & Sale
       cta4: 'View Service', 
       cta5: 'View Service', 
       cta6: 'View Service', 
-      cta7: 'View Service', 
+      cta7: 'View Service',
+      slide8: {
+        category: 'PROFESSIONAL DOCUMENT TRANSLATION',
+        description: 'Accurate and professional translation between Spanish and English for legal, business, and technical documents.',
+      },
+      cta8: 'View Service',
     },
     // Mission & Vision
     missionVision: {
@@ -734,8 +767,12 @@ description: 'Next Level Consulting (Next Level Business Consulting LLC) was fou
         description: 'We offer accounting services that include transaction recording, preparation of financial statements, and tax compliance, ensuring that your business stays organized, up-to-date, and fully compliant with all regulations.',
         },
         {
-        Title: 'Web Development and SEO',
-        Description: 'We design and optimize fast, secure, and scalable websites, providing ongoing maintenance and SEO strategies that boost visibility and results.',
+        title: 'Web Development and SEO',
+        description: 'We design and optimize fast, secure, and scalable websites, providing ongoing maintenance and SEO strategies that boost visibility and results.',
+        },
+        {
+          title: 'Translation',
+          description: 'Professional translation of all types of documents (legal, commercial, technical) between Spanish and English, guaranteeing accuracy and confidentiality.',
         }
       ],
     },
@@ -890,6 +927,24 @@ description: 'Next Level Consulting (Next Level Business Consulting LLC) was fou
           "question": "Do you offer consulting for organizational changes?",
           "answer": "Yes, we facilitate change processes, such as restructurings, mergers, or adoption of new cultures, through communication plans, training, and change resistance management."
         }
+      ],
+      translation: [
+        {
+          question: 'What types of documents do you translate?',
+          answer: 'We translate a wide range of documents including legal contracts, technical manuals, business documents, academic records, and corporate correspondence.',
+        },
+        {
+          question: 'Do you offer certified translations?',
+          answer: 'Yes, we provide certified translation services that are accepted by official, governmental, and educational institutions.',
+        },
+        {
+          question: 'How long does it take to complete a translation?',
+          answer: 'Delivery time depends on the length and complexity of the document. Standard documents (1-3 pages) are usually delivered in 24-48 hours. For larger projects, we define a specific timeline.',
+        },
+        {
+          question: 'How do you guarantee quality and accuracy?',
+          answer: 'Our translations are carried out by bilingual professionals expert in technical, legal, and business terminology. Additionally, every document goes through a review and editing process before final delivery.',
+        },
       ]
     },
     // Testimonials
@@ -1131,8 +1186,8 @@ description: 'Next Level Consulting (Next Level Business Consulting LLC) was fou
           operations: 'Operations Management',
           technology: 'Technology',
           strategy: 'Strategy',
-          webDevelopment: 'Web Development and SEO'
-          
+          webDevelopment: 'Web Development and SEO',
+          translation: 'Translation'
         },
         submitNote: 'By submitting, WhatsApp will open with your pre-filled inquiry.',
         submit: 'SEND VIA WHATSAPP',

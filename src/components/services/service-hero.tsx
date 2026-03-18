@@ -1,9 +1,9 @@
 "use client";
 
-import { TrendingUp, DollarSign, Calculator, Settings, Cpu, Target, Code} from 'lucide-react';
+import { TrendingUp, DollarSign, Calculator, Settings, Cpu, Target, Code, Languages } from 'lucide-react';
 import { useLanguage } from '@/contexts/language-context';
 import Image from 'next/image';
-type ServiceType = 'marketing' | 'finance' | 'accounting' | 'operations' | 'technology' | 'strategy' | 'webDevelopment' ;
+type ServiceType = 'marketing' | 'finance' | 'accounting' | 'operations' | 'technology' | 'strategy' | 'webDevelopment' | 'translation';
 
 interface ServiceHeroProps {
   serviceType: ServiceType;
@@ -107,22 +107,37 @@ const serviceData = {
     },
   },
   webDevelopment: {
-  icon: Code,
-  image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1920&h=1080&fit=crop&q=90',
-  es: {
-    title: 'Desarrollo',
-    subtitle: 'Web y SEO',
-    category: 'DESARROLLO WEB · MANTENIMIENTO · SEO',
-    description: 'Creamos sitios web modernos, rápidos y optimizados, brindando mantenimiento continuo y estrategias SEO que impulsan tu presencia online y atraen más clientes.',
+    icon: Code,
+    image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1920&h=1080&fit=crop&q=90',
+    es: {
+      title: 'Desarrollo',
+      subtitle: 'Web y SEO',
+      category: 'DESARROLLO WEB · MANTENIMIENTO · SEO',
+      description: 'Creamos sitios web modernos, rápidos y optimizados, brindando mantenimiento continuo y estrategias SEO que impulsan tu presencia online y atraen más clientes.',
+    },
+    en: {
+      title: 'Web Development',
+      subtitle: 'and SEO',
+      category: 'WEB DEVELOPMENT · MAINTENANCE · SEO',
+      description: 'We build modern, fast, and optimized websites while providing ongoing maintenance and SEO strategies that strengthen your online presence and attract more customers.',
+    },
   },
-  en: {
-    title: 'Web Development',
-    subtitle: 'and SEO',
-    category: 'WEB DEVELOPMENT · MAINTENANCE · SEO',
-    description: 'We build modern, fast, and optimized websites while providing ongoing maintenance and SEO strategies that strengthen your online presence and attract more customers.',
+  translation: {
+    icon: Languages,
+    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&h=1080&fit=crop&q=90',
+    es: {
+      title: 'Traducción',
+      subtitle: 'de Documentos',
+      category: 'TRADUCCIÓN PROFESIONAL · BILINGÜE · CERTIFICADA',
+      description: 'Ofrecemos servicios de traducción profesional y certificada entre español e inglés, garantizando la máxima precisión técnica, legal y comercial para tus documentos importantes.',
+    },
+    en: {
+      title: 'Document',
+      subtitle: 'Translation',
+      category: 'PROFESSIONAL TRANSLATION · BILINGUAL · CERTIFIED',
+      description: 'We offer professional and certified translation services between Spanish and English, guaranteeing the highest technical, legal, and commercial accuracy for your important documents.',
+    },
   },
-},
-
 };
 
 const ServiceHero = ({ serviceType }: ServiceHeroProps) => {

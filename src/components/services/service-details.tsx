@@ -1,9 +1,9 @@
 "use client";
 
-import { Check, Target, TrendingUp, Users, Crown, Castle, Shield, Code } from 'lucide-react';
+import { Check, Target, TrendingUp, Users, Crown, Castle, Shield, Code, Languages } from 'lucide-react';
 import { useLanguage } from '@/contexts/language-context';
 
-type ServiceType = 'marketing' | 'finance' | 'accounting' | 'operations' | 'technology' | 'strategy' | 'webDevelopment';
+type ServiceType = 'marketing' | 'finance' | 'accounting' | 'operations' | 'technology' | 'strategy' | 'webDevelopment' | 'translation';
 
 interface ServiceDetailsProps {
   serviceType: ServiceType;
@@ -1165,6 +1165,80 @@ const detailsData = {
       },
     },
   },
+  translation: {
+    es: {
+      methodology: {
+        title: 'Nuestra Metodología',
+        steps: [
+          'Recepción y análisis profundo de documentos',
+          'Cotización y asignación a traductor experto',
+          'Proceso de traducción profesional',
+          'Revisión minuciosa y edición técnica',
+          'Entrega final en el formato requerido',
+        ],
+      },
+      benefits: {
+        title: 'Beneficios',
+        items: [
+          'Precisión terminológica absoluta',
+          'Traductores bilingües altamente calificados',
+          'Tiempos de entrega rápidos y puntuales',
+          'Confidencialidad y seguridad de datos',
+        ],
+      },
+      whatWeOffer: {
+        title: 'Qué Incluye',
+        items: [
+          'Traducción legal y comercial',
+          'Traducción técnica y manuales',
+          'Traducciones certificadas y notarizadas',
+          'Revisión y corrección de estilo',
+          'Localización de contenidos para mercados',
+          'Soporte lingüístico continuo',
+        ],
+      },
+      packages: {
+        title: '',
+        items: [],
+      },
+    },
+    en: {
+      methodology: {
+        title: 'Our Methodology',
+        steps: [
+          'Deep document reception and analysis',
+          'Quoting and assignment to expert translator',
+          'Professional translation process',
+          'Thorough review and technical editing',
+          'Final delivery in requested format',
+        ],
+      },
+      benefits: {
+        title: 'Benefits',
+        items: [
+          'Absolute terminological accuracy',
+          'Highly qualified bilingual translators',
+          'Fast and punctual delivery times',
+          'Confidentiality and data security',
+        ],
+      },
+      whatWeOffer: {
+        title: 'What\'s Included',
+        items: [
+          'Legal and business translation',
+          'Technical translation and manuals',
+          'Certified and notarized translations',
+          'Proofreading and style correction',
+          'Content localization for markets',
+          'Continuous linguistic support',
+        ],
+      },
+      packages: {
+        title: '',
+        items: [],
+      },
+    },
+  },
 };
 
 
@@ -1231,64 +1305,59 @@ const ServiceDetails = ({ serviceType }: ServiceDetailsProps) => {
           </div>
         </div>
 
-        {/* Paquetes */}
-        {/* 
-        <div className="mt-12 lg:mt-16">
-          <div className="mb-10 text-center">
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-              {details.packages.title}
-            </h2>
-          </div>
-          <div className="grid gap-6 lg:grid-cols-3">
-            {details.packages.items.map((pkg, index) => {
-              const IconComponent = pkg.icon;
-              return (
-                <div
-                  key={index}
-                  className={`relative rounded-2xl border p-6 backdrop-blur transition-all hover:-translate-y-1 lg:p-8 ${pkg.popular
-                      ? 'border-[#009299] bg-[#009299]/20 shadow-[0_0_24px_rgba(0,146,153,0.3)]'
-                      : 'border-[#009299]/30 bg-[#009299]/10 hover:border-[#009299]/60 hover:bg-[#009299]/15'
-                    }`}
-                >
-                  {pkg.popular && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                      <span className="rounded-full bg-[#009299] px-4 py-1 text-xs font-bold uppercase tracking-wider">
-                        {language === 'es' ? 'Más Popular' : 'Most Popular'}
-                      </span>
-                    </div>
-                  )}
-                  <div className="mb-4 flex items-center justify-between">
-                    <IconComponent className="h-10 w-10 text-[#009299]" />
-                    <h3 className="text-2xl font-bold">{pkg.name}</h3>
-                  </div>
-                  <div className="mb-2">
-                    <span className="text-4xl font-extrabold">{pkg.price}</span>
-                    <span className="text-white/70">{pkg.period}</span>
-                  </div>
-                  <p className="mb-6 text-sm text-white/70">{pkg.description}</p>
-                  <ul className="mb-6 space-y-3">
-                    {pkg.features.map((feature, featureIndex) => (
-                      <li key={featureIndex} className="flex items-start gap-2">
-                        <Check className="h-4 w-4 flex-shrink-0 text-[#009299] mt-0.5" />
-                        <span className="text-sm text-white/85">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    href="/#contacto"
-                    className={`block w-full rounded-md py-3 text-center text-xs font-semibold uppercase tracking-[0.25em] transition ${pkg.popular
-                        ? 'bg-[#009299] text-white hover:bg-[#009299]/90'
-                        : 'border border-[#009299] bg-[#009299]/10 text-[#009299] hover:bg-[#009299] hover:text-white'
+        {details.packages && details.packages.items && details.packages.items.length > 0 && (
+          <div className="mt-12 lg:mt-16">
+            <div className="mb-10 text-center">
+              <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+                {details.packages.title}
+              </h2>
+            </div>
+            <div className="grid gap-6 lg:grid-cols-3">
+              {details.packages.items.map((pkg, index) => {
+                const IconComponent = pkg.icon;
+                return (
+                  <div
+                    key={index}
+                    className={`relative rounded-2xl border p-6 backdrop-blur transition-all hover:-translate-y-1 lg:p-8 ${pkg.popular
+                        ? 'border-[#009299] bg-[#009299]/20 shadow-[0_0_24px_rgba(0,146,153,0.3)]'
+                        : 'border-[#009299]/30 bg-[#009299]/10 hover:border-[#009299]/60 hover:bg-[#009299]/15'
                       }`}
                   >
-                    {language === 'es' ? 'Elegir Plan' : 'Choose Plan'}
-                  </a>
-                </div>
-              );
-            })}
+                    {pkg.popular && (
+                      <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                        <span className="rounded-full bg-[#009299] px-4 py-1 text-xs font-bold uppercase tracking-wider">
+                          {language === 'es' ? 'Más Popular' : 'Most Popular'}
+                        </span>
+                      </div>
+                    )}
+                    <div className="mb-4 flex items-center justify-between">
+                      <IconComponent className="h-10 w-10 text-[#009299]" />
+                      <h3 className="text-2xl font-bold">{pkg.name}</h3>
+                    </div>
+                    <p className="mb-6 text-sm text-white/70">{pkg.description}</p>
+                    <ul className="mb-6 space-y-3">
+                      {pkg.features.map((feature, featureIndex) => (
+                        <li key={featureIndex} className="flex items-start gap-2">
+                          <Check className="h-4 w-4 flex-shrink-0 text-[#009299] mt-0.5" />
+                          <span className="text-sm text-white/85">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <a
+                      href="/#contacto"
+                      className={`block w-full rounded-md py-3 text-center text-xs font-semibold uppercase tracking-[0.25em] transition ${pkg.popular
+                          ? 'bg-[#009299] text-white hover:bg-[#009299]/90'
+                          : 'border border-[#009299] bg-[#009299]/10 text-[#009299] hover:bg-[#009299] hover:text-white'
+                        }`}
+                    >
+                      {language === 'es' ? 'Elegir Plan' : 'Choose Plan'}
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
-         */}
+        )}
       </div>
     </section>
   );

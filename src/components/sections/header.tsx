@@ -28,6 +28,7 @@ export default function Header() {
     { name: language === 'es' ? 'Estrategia' : 'Strategies', href: '/services/strategy' },
     { name: language === 'es' ? 'Marketing' : 'Marketing', href: '/services/marketing' },
     { name: language === 'es' ? 'Desarrollo Web' : 'Web Development', href: '/services/webDevelopment' },
+    { name: language === 'es' ? 'Traducción' : 'Translation', href: '/services/translation' },
   ];
 
   const handleScroll = useCallback(() => {
