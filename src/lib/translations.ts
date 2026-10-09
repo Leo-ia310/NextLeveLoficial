@@ -143,16 +143,16 @@ title: 'Business Consulting: Desarrollo de Negocios, Contabilidad, Marketing y V
           description: 'Desarrollamos estrategias empresariales claras y accionables que conectan tu visión con resultados medibles y sostenibles.',
         },
         {
-          title: 'Marketing y Redes Sociales',
-          description: 'Estrategias de marketing digital, gestión de redes sociales, campañas publicitarias y posicionamiento de marca para impulsar tu crecimiento.',
+          title: 'Marketing & Web',
+          description: 'Estrategia digital, redes sociales, campañas, sitios web modernos, mantenimiento y SEO para convertir tu presencia online en crecimiento medible.',
         },
         {
           title: 'Contabilidad',
           description: 'Ofrecemos servicios de contabilidad que incluyen registro de operaciones, elaboración de estados financieros y control fiscal, asegurando que tu negocio esté ordenado, actualizado y cumpla con todas las normativas.',
         },
         {
-        title: 'Desarrollo Web y SEO',
-        description: 'Diseñamos y optimizamos sitios web rápidos, seguros y escalables, brindando mantenimiento continuo y estrategias SEO que impulsan visibilidad y resultados.',
+        title: 'Automatización Documental con KDAN',
+        description: 'Digitalizamos y automatizamos procesos documentales con PDF, OCR, extracción de datos, firma electrónica e integraciones con CRM, ERP y sistemas contables.',
         },
         {
           title: 'Traducción',
@@ -167,7 +167,7 @@ title: 'Business Consulting: Desarrollo de Negocios, Contabilidad, Marketing y V
       general: [
         {
           question: '¿Qué servicios ofrece Next Level Business Consulting?',
-          answer: 'Gestión de operaciones, Finanzas, Contabilidad, Tecnología, Estrategia, Marketing, Desarrollo web.',
+          answer: 'Gestión de operaciones, Finanzas, Contabilidad, Tecnología, Estrategia, Marketing & Web, Automatización Documental con KDAN y Traducción.',
         },
         {
           question: '¿Cómo puedo contratar sus servicios?',
@@ -188,8 +188,8 @@ title: 'Business Consulting: Desarrollo de Negocios, Contabilidad, Marketing y V
       ],
       marketing: [
         {
-          question: '¿Qué incluye el servicio de marketing digital?',
-          answer: 'Nuestro servicio incluye desarrollo de estrategia digital, gestión de redes sociales, campañas publicitarias (Google Ads, Facebook Ads), SEO, email marketing, análisis de métricas y reportes mensuales de resultados.',
+          question: '¿Qué incluye el servicio de Marketing & Web?',
+          answer: 'Incluye estrategia digital, gestión de redes sociales, campañas publicitarias, SEO, email marketing, análisis de métricas, diseño o mejora de sitios web, mantenimiento e integración de herramientas digitales.',
         },
         {
           question: '¿Cómo miden el éxito de las campañas?',
@@ -202,6 +202,24 @@ title: 'Business Consulting: Desarrollo de Negocios, Contabilidad, Marketing y V
         {
           question: '¿Cuánto debo invertir en publicidad digital?',
           answer: 'El presupuesto publicitario depende de tus objetivos y el tamaño de tu mercado. Recomendamos un mínimo de $500-1000 USD mensuales para ver resultados significativos, pero podemos trabajar con diferentes presupuestos.',
+        },
+      ],
+      documentAutomation: [
+        {
+          question: '¿Qué es la automatización documental con KDAN?',
+          answer: 'Es la implementación de soluciones para administrar PDF, digitalizar documentos, aplicar OCR, extraer información, firmar electrónicamente e integrar documentos con sistemas empresariales.',
+        },
+        {
+          question: '¿Qué tipos de documentos pueden automatizarse?',
+          answer: 'Podemos trabajar con facturas, contratos, formularios, recibos, expedientes, documentos legales, documentos administrativos y archivos escaneados.',
+        },
+        {
+          question: '¿Puede integrarse con nuestro CRM, ERP o sistema contable?',
+          answer: 'Sí. Dependiendo de las APIs disponibles, podemos conectar los datos extraídos de documentos con CRM, ERP, sistemas contables, bases de datos, Excel o aplicaciones internas.',
+        },
+        {
+          question: '¿KDAN reemplaza nuestro sistema actual?',
+          answer: 'No necesariamente. En muchos casos se integra con las herramientas existentes para mejorar los flujos de documentos sin cambiar todo el ecosistema tecnológico.',
         },
       ],
       finance: [
@@ -565,13 +583,13 @@ title: 'Business Consulting: Desarrollo de Negocios, Contabilidad, Marketing y V
       servicesTitle: '¿En qué servicio estás interesado? *',
       servicesNote: 'Podés elegir uno o más servicios',
       servicesOptions: {
-        marketing: 'Marketing',
+        marketing: 'Marketing & Web',
         finance: 'Finanzas',
         accounting: 'Contabilidad',
         operations: 'Gestión de Operaciones',
         technology: 'Tecnologia',
         strategy: 'Estrategia',
-        webDevelopment: 'Desarrollo Web y SEO',
+        documentAutomation: 'Automatización Documental con KDAN',
         translation: 'Traducción'
       },
       submitNote: 'Al enviar, se abrirá WhatsApp con tu consulta precompletada.',
@@ -759,16 +777,16 @@ description: 'Next Level Consulting (Next Level Business Consulting LLC) was fou
           description: 'We develop clear and actionable business strategies that connect your vision with measurable and sustainable results.',
         },
         {
-          title: 'Marketing & Social Media',
-          description: 'Digital marketing strategies, social media management, advertising campaigns and brand positioning to boost your growth.',
+          title: 'Marketing & Web',
+          description: 'Digital strategy, social media, campaigns, modern websites, maintenance, and SEO to turn your online presence into measurable growth.',
         },
         {
         title: 'Accounting',
         description: 'We offer accounting services that include transaction recording, preparation of financial statements, and tax compliance, ensuring that your business stays organized, up-to-date, and fully compliant with all regulations.',
         },
         {
-        title: 'Web Development and SEO',
-        description: 'We design and optimize fast, secure, and scalable websites, providing ongoing maintenance and SEO strategies that boost visibility and results.',
+        title: 'Document Automation with KDAN',
+        description: 'We digitize and automate document processes with PDF tools, OCR, data extraction, e-signatures, and integrations with CRM, ERP, and accounting systems.',
         },
         {
           title: 'Translation',
@@ -783,7 +801,7 @@ description: 'Next Level Consulting (Next Level Business Consulting LLC) was fou
       general: [
         {
           question: 'What services does Next Level Business Consulting offer?',
-          answer: 'We offer specialized services in three main areas: Marketing (digital strategies, brand positioning, advertising campaigns), Finance (financial planning, investment analysis, resource optimization) and Accounting (accounting management, tax returns, audits).',
+          answer: 'We offer operations management, finance, accounting, technology, strategy, Marketing & Web, document automation with KDAN, and translation services.',
         },
         {
           question: 'How can I hire your services?',
@@ -804,8 +822,8 @@ description: 'Next Level Consulting (Next Level Business Consulting LLC) was fou
       ],
       marketing: [
         {
-          question: 'What does the digital marketing service include?',
-          answer: 'Our service includes digital strategy development, social media management, advertising campaigns (Google Ads, Facebook Ads), SEO, email marketing, metric analysis and monthly performance reports.',
+          question: 'What does Marketing & Web include?',
+          answer: 'It includes digital strategy, social media management, advertising campaigns, SEO, email marketing, metric analysis, website design or improvement, maintenance, and digital tool integrations.',
         },
         {
           question: 'How do you measure campaign success?',
@@ -818,6 +836,24 @@ description: 'Next Level Consulting (Next Level Business Consulting LLC) was fou
         {
           question: 'How much should I invest in digital advertising?',
           answer: 'The advertising budget depends on your goals and market size. We recommend a minimum of $500-1000 USD monthly to see significant results, but we can work with different budgets.',
+        },
+      ],
+      documentAutomation: [
+        {
+          question: 'What is document automation with KDAN?',
+          answer: 'It is the implementation of solutions to manage PDFs, digitize documents, apply OCR, extract information, collect e-signatures, and integrate documents with business systems.',
+        },
+        {
+          question: 'What types of documents can be automated?',
+          answer: 'We can work with invoices, contracts, forms, receipts, case files, legal documents, administrative documents, and scanned files.',
+        },
+        {
+          question: 'Can it integrate with our CRM, ERP, or accounting system?',
+          answer: 'Yes. Depending on available APIs, we can connect extracted document data with CRM, ERP, accounting platforms, databases, Excel, or internal applications.',
+        },
+        {
+          question: 'Does KDAN replace our current system?',
+          answer: 'Not necessarily. In many cases it integrates with existing tools to improve document workflows without replacing the company\'s full technology ecosystem.',
         },
       ],
       finance: [
@@ -1180,13 +1216,13 @@ description: 'Next Level Consulting (Next Level Business Consulting LLC) was fou
         servicesTitle: 'Which service are you interested in? *',
         servicesNote: 'You can choose one or more services',
         servicesOptions: {
-          marketing: 'Marketing',
+          marketing: 'Marketing & Web',
           finance: 'Finance',
           accounting: 'Accounting',
           operations: 'Operations Management',
           technology: 'Technology',
           strategy: 'Strategy',
-          webDevelopment: 'Web Development and SEO',
+          documentAutomation: 'Document Automation with KDAN',
           translation: 'Translation'
         },
         submitNote: 'By submitting, WhatsApp will open with your pre-filled inquiry.',

@@ -1,9 +1,9 @@
 "use client";
 
-import { TrendingUp, DollarSign, Calculator, Settings, Cpu, Target, Code, Languages } from 'lucide-react';
+import { TrendingUp, DollarSign, Calculator, Settings, Cpu, Target, Code, FileText, Languages } from 'lucide-react';
 import { useLanguage } from '@/contexts/language-context';
 import Image from 'next/image';
-type ServiceType = 'marketing' | 'finance' | 'accounting' | 'operations' | 'technology' | 'strategy' | 'webDevelopment' | 'translation';
+type ServiceType = 'marketing' | 'finance' | 'accounting' | 'operations' | 'technology' | 'strategy' | 'webDevelopment' | 'documentAutomation' | 'translation';
 
 interface ServiceHeroProps {
   serviceType: ServiceType;
@@ -15,15 +15,15 @@ const serviceData = {
     image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1920&h=1080&fit=crop&q=90',
     es: {
       title: 'Marketing',
-      subtitle: 'Digital',
-      category: 'MARKETING DIGITAL',
-      description: 'Impulsamos tu negocio con estrategias de marketing innovadoras y efectivas que generan resultados medibles y crecimiento sostenible.',
+      subtitle: '& Web',
+      category: 'MARKETING DIGITAL · DESARROLLO WEB · SEO',
+      description: 'Unimos estrategia digital, contenido, campañas, sitios web modernos, mantenimiento y SEO para convertir tu presencia online en un canal real de crecimiento.',
     },
     en: {
-      title: 'Strategic',
-      subtitle: 'Marketing',
-      category: 'DIGITAL MARKETING',
-      description: 'We boost your business with innovative and effective marketing strategies that generate measurable results and sustainable growth.',
+      title: 'Marketing',
+      subtitle: '& Web',
+      category: 'DIGITAL MARKETING · WEB DEVELOPMENT · SEO',
+      description: 'We combine digital strategy, content, campaigns, modern websites, maintenance, and SEO to turn your online presence into a real growth channel.',
     },
   },
   finance: {
@@ -120,6 +120,22 @@ const serviceData = {
       subtitle: 'and SEO',
       category: 'WEB DEVELOPMENT · MAINTENANCE · SEO',
       description: 'We build modern, fast, and optimized websites while providing ongoing maintenance and SEO strategies that strengthen your online presence and attract more customers.',
+    },
+  },
+  documentAutomation: {
+    icon: FileText,
+    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&h=1080&fit=crop&q=90',
+    es: {
+      title: 'Automatización',
+      subtitle: 'Documental',
+      category: 'KDAN · PDF · OCR · FIRMA ELECTRÓNICA · API',
+      description: 'Transformamos documentos manuales en procesos digitales inteligentes con gestión PDF, extracción de datos, OCR, firma electrónica e integración con sistemas empresariales.',
+    },
+    en: {
+      title: 'Document',
+      subtitle: 'Automation',
+      category: 'KDAN · PDF · OCR · E-SIGNATURE · API',
+      description: 'We transform manual document work into intelligent digital processes with PDF management, data extraction, OCR, e-signatures, and business system integrations.',
     },
   },
   translation: {

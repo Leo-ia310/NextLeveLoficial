@@ -92,7 +92,7 @@ const HeroCarousel = () => {
     { text: t.hero.cta4, href: "/services/operations" }, // Slider 4: enlace a proyectos
     { text: t.hero.cta5, href: "/services/technology" }, // Slider 5: enlace a blog
     { text: t.hero.cta6, href: "/services/strategy" }, // Slider 6: enlace a testimonios
-    { text: t.hero.cta7, href: "/services/webDevelopment" } // Slider 7: enlace a FAQ
+    { text: t.hero.cta7, href: "/services/marketing" } // Slider 7: enlace a Marketing & Web
   ];
   const activeButton = slideButtons[currentIndex];
 

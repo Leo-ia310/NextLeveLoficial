@@ -122,16 +122,16 @@ const structuredData = {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Digital Marketing Consulting",
-          "description": "Strategic marketing, SEO, social media management, and lead generation for small businesses."
+          "name": "Marketing & Web Services",
+          "description": "Strategic marketing, SEO, social media management, web development, website maintenance, and lead generation for growing businesses."
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Web Development Services",
-          "description": "Custom website design, development, SEO optimization, and maintenance."
+          "name": "Document Automation with KDAN",
+          "description": "PDF management, OCR, data extraction, e-signatures, and document workflow integrations for businesses."
         }
       },
       {

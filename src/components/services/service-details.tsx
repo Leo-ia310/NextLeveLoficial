@@ -1,9 +1,9 @@
 "use client";
 
-import { Check, Target, TrendingUp, Users, Crown, Castle, Shield, Code, Languages } from 'lucide-react';
+import { Check, Target, TrendingUp, Users, Crown, Castle, Shield, Code, FileText, Languages } from 'lucide-react';
 import { useLanguage } from '@/contexts/language-context';
 
-type ServiceType = 'marketing' | 'finance' | 'accounting' | 'operations' | 'technology' | 'strategy' | 'webDevelopment' | 'translation';
+type ServiceType = 'marketing' | 'finance' | 'accounting' | 'operations' | 'technology' | 'strategy' | 'webDevelopment' | 'documentAutomation' | 'translation';
 
 interface ServiceDetailsProps {
   serviceType: ServiceType;
@@ -15,29 +15,31 @@ const detailsData = {
       methodology: {
         title: 'Nuestra Metodología',
         steps: [
-          'Análisis profundo de mercado y competencia',
-          'Desarrollo de estrategia personalizada',
-          'Implementación de campañas multicanal',
-          'Medición continua de resultados (KPIs)',
-          'Optimización basada en datos',
+          'Análisis de marca, mercado, competencia y presencia digital',
+          'Diseño de estrategia de marketing, web, SEO y conversión',
+          'Implementación de campañas, contenidos y mejoras web',
+          'Medición de resultados, tráfico, leads y conversiones',
+          'Optimización continua basada en datos',
         ],
       },
       benefits: {
         title: 'Beneficios',
         items: [
-          'Incremento del 40-150% en ventas',
-          'Mayor reconocimiento de marca',
-          'Posicionamiento digital sólido',
-          'ROI medible y transparente',
+          'Presencia digital más profesional y coherente',
+          'Mayor visibilidad en buscadores y redes sociales',
+          'Sitios web preparados para convertir visitas en contactos',
+          'Resultados medibles en campañas, tráfico y leads',
         ],
       },
       whatWeOffer: {
         title: 'Qué Incluye',
         items: [
-          'Marketing Digital y Redes Sociales',
+          'Marketing digital y redes sociales',
           'Campañas publicitarias en Google y Meta',
-          'SEO y posicionamiento web',
-          'Content Marketing y estrategia de contenidos',
+          'Diseño, mejora y mantenimiento de sitios web',
+          'SEO técnico, contenido y posicionamiento web',
+          'Content marketing y estrategia de contenidos',
+          'Integración de formularios, analíticas y herramientas digitales',
           'Análisis y reportes mensuales',
         ],
       },
@@ -48,10 +50,11 @@ const detailsData = {
             name: 'Reina',
             price: '$299',
             period: '/mes',
-            description: 'Ideal para emprendedores y pequeños negocios',
+            description: 'Ideal para presencia digital básica y redes sociales',
             features: [
               'Gestión de 2 redes sociales',
               '8 publicaciones mensuales',
+              'Revisión básica del sitio web',
               'Reporte mensual básico',
               'Asesoría por email',
             ],
@@ -61,12 +64,13 @@ const detailsData = {
             name: 'Rey',
             price: '$599',
             period: '/mes',
-            description: 'Perfecto para empresas en crecimiento',
+            description: 'Perfecto para empresas que necesitan marketing, web y SEO',
             features: [
               'Gestión de 4 redes sociales',
               '16 publicaciones mensuales',
               'Campañas publicitarias (Google/Meta)',
-              'SEO básico',
+              'SEO básico y optimización de páginas clave',
+              'Mantenimiento web quincenal',
               'Reporte semanal detallado',
               'Asesoría telefónica',
             ],
@@ -77,12 +81,13 @@ const detailsData = {
             name: 'Reina',
             price: '$1,299',
             period: '/mes',
-            description: 'Solución completa para empresas establecidas',
+            description: 'Solución completa para crecimiento digital integral',
             features: [
               'Gestión de todas las redes sociales',
               'Publicaciones ilimitadas',
               'Campañas publicitarias avanzadas',
               'SEO completo y posicionamiento',
+              'Desarrollo de nuevas secciones o funcionalidades web',
               'Content marketing profesional',
               'Reportes personalizados',
               'Asesoría 24/7 dedicada',
@@ -96,20 +101,20 @@ const detailsData = {
       methodology: {
         title: 'Our Methodology',
         steps: [
-          'In-depth market and competition analysis',
-          'Customized strategy development',
-          'Multi-channel campaign implementation',
-          'Continuous results measurement (KPIs)',
-          'Data-based optimization',
+          'Brand, market, competition, and digital presence analysis',
+          'Marketing, web, SEO, and conversion strategy design',
+          'Campaign, content, and website improvement implementation',
+          'Traffic, lead, conversion, and performance measurement',
+          'Continuous data-based optimization',
         ],
       },
       benefits: {
         title: 'Benefits',
         items: [
-          '40-150% increase in sales',
-          'Greater brand recognition',
-          'Solid digital positioning',
-          'Measurable and transparent ROI',
+          'More professional and consistent digital presence',
+          'Greater visibility in search engines and social media',
+          'Websites prepared to convert visits into contacts',
+          'Measurable campaign, traffic, and lead performance',
         ],
       },
       whatWeOffer: {
@@ -117,8 +122,10 @@ const detailsData = {
         items: [
           'Digital Marketing and Social Media',
           'Advertising campaigns on Google and Meta',
-          'SEO and web positioning',
+          'Website design, improvement, and maintenance',
+          'Technical SEO, content, and web positioning',
           'Content Marketing and content strategy',
+          'Form, analytics, and digital tool integrations',
           'Monthly analysis and reports',
         ],
       },
@@ -129,10 +136,11 @@ const detailsData = {
             name: 'Tower',
             price: '$299',
             period: '/month',
-            description: 'Ideal for entrepreneurs and small businesses',
+            description: 'Ideal for basic digital presence and social media',
             features: [
               'Management of 2 social networks',
               '8 monthly posts',
+              'Basic website review',
               'Basic monthly report',
               'Email support',
             ],
@@ -142,12 +150,13 @@ const detailsData = {
             name: 'King',
             price: '$599',
             period: '/month',
-            description: 'Perfect for growing companies',
+            description: 'Perfect for companies that need marketing, web, and SEO',
             features: [
               'Management of 4 social networks',
               '16 monthly posts',
               'Advertising campaigns (Google/Meta)',
-              'Basic SEO',
+              'Basic SEO and key page optimization',
+              'Bi-weekly website maintenance',
               'Detailed weekly report',
               'Phone support',
             ],
@@ -158,12 +167,13 @@ const detailsData = {
             name: 'Queen',
             price: '$1,299',
             period: '/month',
-            description: 'Complete solution for established companies',
+            description: 'Complete solution for integrated digital growth',
             features: [
               'Management of all social networks',
               'Unlimited posts',
               'Advanced advertising campaigns',
               'Complete SEO and positioning',
+              'Development of new website sections or features',
               'Professional content marketing',
               'Custom reports',
               '24/7 dedicated support',
@@ -1160,6 +1170,168 @@ const detailsData = {
               'Dedicated support and consulting',
             ],
             icon: Code,
+          },
+        ],
+      },
+    },
+  },
+  documentAutomation: {
+    es: {
+      methodology: {
+        title: 'Nuestro Proceso',
+        steps: [
+          'Analizamos los documentos, sistemas y tareas manuales actuales',
+          'Diseñamos el flujo de digitalización, extracción, validación e integración',
+          'Configuramos las herramientas KDAN necesarias para PDF, OCR y firma',
+          'Probamos el proceso con documentos reales del negocio',
+          'Capacitamos al equipo y damos soporte para optimizar el flujo',
+        ],
+      },
+      benefits: {
+        title: 'Beneficios',
+        items: [
+          'Reducción de trabajo manual y errores operativos',
+          'Documentos más fáciles de buscar, procesar y proteger',
+          'Facturas, contratos y formularios conectados con sistemas empresariales',
+          'Aprobaciones y firmas más rápidas con trazabilidad documental',
+        ],
+      },
+      whatWeOffer: {
+        title: 'Soluciones que Implementamos',
+        items: [
+          'Gestión inteligente de documentos PDF',
+          'OCR y digitalización de archivos físicos o escaneados',
+          'Extracción automática de datos desde facturas y formularios',
+          'Firma electrónica y flujos de aprobación con DottedSign',
+          'Integración con CRM, ERP, sistemas contables y bases de datos',
+          'Integraciones mediante API o SDK con ComPDF',
+          'Automatización de contratos, facturas y expedientes',
+          'Análisis de documentos con inteligencia artificial',
+          'Implementación empresarial con LynxPDF cuando el flujo lo requiere',
+        ],
+      },
+      packages: {
+        title: 'Casos de Uso',
+        items: [
+          {
+            name: 'Facturas',
+            price: 'PDF',
+            period: '+ OCR',
+            description: 'Automatización para equipos contables y administrativos',
+            features: [
+              'Recepción y clasificación de facturas',
+              'Extracción de proveedor, fecha, impuestos y total',
+              'Validación de datos clave',
+              'Registro en sistema contable o Excel',
+            ],
+            icon: FileText,
+          },
+          {
+            name: 'Contratos',
+            price: 'Firma',
+            period: 'digital',
+            description: 'Flujos para revisión, aprobación y firma electrónica',
+            features: [
+              'Generación o preparación de documentos',
+              'Envío para revisión y aprobación',
+              'Firma electrónica con registro',
+              'Almacenamiento y notificaciones automáticas',
+            ],
+            icon: FileText,
+            popular: true,
+          },
+          {
+            name: 'Integración',
+            price: 'API',
+            period: '+ SDK',
+            description: 'Funciones documentales dentro del software del cliente',
+            features: [
+              'Visualización y edición de PDF',
+              'OCR y extracción de información',
+              'Clasificación y procesamiento documental',
+              'Conexión con portales, CRM, ERP o apps internas',
+            ],
+            icon: FileText,
+          },
+        ],
+      },
+    },
+    en: {
+      methodology: {
+        title: 'Our Process',
+        steps: [
+          'We analyze current documents, systems, and manual tasks',
+          'We design the digitization, extraction, validation, and integration workflow',
+          'We configure the KDAN tools needed for PDF, OCR, and signatures',
+          'We test the process with real business documents',
+          'We train the team and provide support to optimize the workflow',
+        ],
+      },
+      benefits: {
+        title: 'Benefits',
+        items: [
+          'Reduced manual work and operational errors',
+          'Documents that are easier to search, process, and protect',
+          'Invoices, contracts, and forms connected with business systems',
+          'Faster approvals and signatures with document traceability',
+        ],
+      },
+      whatWeOffer: {
+        title: 'Solutions We Implement',
+        items: [
+          'Intelligent PDF document management',
+          'OCR and digitization of physical or scanned files',
+          'Automatic data extraction from invoices and forms',
+          'E-signatures and approval workflows with DottedSign',
+          'Integration with CRM, ERP, accounting systems, and databases',
+          'API or SDK integrations with ComPDF',
+          'Contract, invoice, and case file automation',
+          'AI-assisted document analysis',
+          'Enterprise implementation with LynxPDF when the workflow requires it',
+        ],
+      },
+      packages: {
+        title: 'Use Cases',
+        items: [
+          {
+            name: 'Invoices',
+            price: 'PDF',
+            period: '+ OCR',
+            description: 'Automation for accounting and administrative teams',
+            features: [
+              'Invoice intake and classification',
+              'Supplier, date, tax, and total extraction',
+              'Key data validation',
+              'Registration in accounting software or Excel',
+            ],
+            icon: FileText,
+          },
+          {
+            name: 'Contracts',
+            price: 'E-sign',
+            period: 'flow',
+            description: 'Workflows for review, approval, and electronic signature',
+            features: [
+              'Document generation or preparation',
+              'Review and approval routing',
+              'Electronic signature with record keeping',
+              'Automatic storage and notifications',
+            ],
+            icon: FileText,
+            popular: true,
+          },
+          {
+            name: 'Integration',
+            price: 'API',
+            period: '+ SDK',
+            description: 'Document features inside the client\'s own software',
+            features: [
+              'PDF viewing and editing',
+              'OCR and information extraction',
+              'Document classification and processing',
+              'Connection with portals, CRM, ERP, or internal apps',
+            ],
+            icon: FileText,
           },
         ],
       },

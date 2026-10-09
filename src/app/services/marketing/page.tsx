@@ -8,12 +8,12 @@ import ServiceTestimonials from '@/components/services/service-testimonials';
 import ContactForm from '@/components/sections/contact-form';
 
 export const metadata: Metadata = {
-  title: 'Digital Marketing Services | Next Level Business Consulting',
-  description: 'Expert digital marketing consulting for small businesses. SEO, social media marketing, lead generation, and brand strategy. Bilingual services for Latino entrepreneurs.',
-  keywords: ['digital marketing', 'SEO services', 'social media marketing', 'marketing for small business', 'lead generation', 'brand strategy', 'marketing consulting', 'Latino business marketing'],
+  title: 'Marketing & Web Services | Next Level Business Consulting',
+  description: 'Marketing, web development, SEO, social media, lead generation, brand strategy, website maintenance, and bilingual digital consulting for growing businesses.',
+  keywords: ['marketing and web services', 'digital marketing', 'web development', 'SEO services', 'social media marketing', 'lead generation', 'brand strategy', 'website maintenance'],
   openGraph: {
-    title: 'Digital Marketing Services | Next Level Business Consulting',
-    description: 'Expert digital marketing consulting for small businesses. SEO, social media, lead generation, and brand strategy.',
+    title: 'Marketing & Web Services | Next Level Business Consulting',
+    description: 'Digital marketing, web development, SEO, social media, lead generation, and website maintenance for growing businesses.',
     url: 'https://www.nextlevelbusinessco.com/services/marketing',
     type: 'website',
   },

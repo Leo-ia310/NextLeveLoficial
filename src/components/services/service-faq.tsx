@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/accordion";
 
 interface ServiceFAQProps {
-  serviceType: 'marketing' | 'finance' | 'accounting' | 'operations' | 'technology' | 'strategy' | 'webDevelopment' | 'translation';
+  serviceType: 'marketing' | 'finance' | 'accounting' | 'operations' | 'technology' | 'strategy' | 'webDevelopment' | 'documentAutomation' | 'translation';
 }
 
 export const ServiceFAQ = ({ serviceType }: ServiceFAQProps) => {
