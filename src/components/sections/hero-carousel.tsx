@@ -153,8 +153,8 @@ const HeroCarousel = () => {
         <div className="hidden lg:flex lg:flex-1 lg:items-center lg:justify-end">
           <div className="relative h-[500px] w-[400px] overflow-hidden rounded-3xl border border-[#009299]/20 shadow-[0_8px_32px_rgba(0,146,153,0.3)]">
             <Image
-              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/DSC00371_V2_-1763494788587.jpg"
-              alt="CEO de Next Level Business Consulting - Liderazgo empresarial"
+              src="/images/consultoria-estrategica.jpg"
+              alt="Equipo de consultoría analizando estrategias de crecimiento empresarial"
               fill
               className="object-cover object-center"
               priority

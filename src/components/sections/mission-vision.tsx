@@ -35,8 +35,8 @@ const MissionVisionSection = () => {
               <div className="lg:col-span-4">
                 <div className="relative aspect-[3/4] overflow-hidden rounded-xl">
                   <Image
-                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/DSC00111_V2_-1763494429775.jpg?width=8000&height=8000&resize=contain"
-                    alt="Mission"
+                    src="/images/mision-planificacion.jpg"
+                    alt="Equipo planificando soluciones y objetivos empresariales"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 33vw"
@@ -121,8 +121,8 @@ const MissionVisionSection = () => {
               <div className="lg:col-span-4">
                 <div className="relative aspect-[3/4] overflow-hidden rounded-xl">
                   <Image
-                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/DSC00394_V2-1763494429466.jpg?width=8000&height=8000&resize=contain"
-                    alt="Vision"
+                    src="/images/vision-crecimiento.jpg"
+                    alt="Profesionales desarrollando una visión de crecimiento empresarial"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 33vw"

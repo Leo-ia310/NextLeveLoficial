@@ -117,7 +117,7 @@ const AboutUsSection = () => {
         <div className="order-1 md:order-2 md:col-span-6">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl border border-[#009299]/30 md:aspect-[4/3] md:max-w-none">
             <Image
-              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/DSC00174_V2-1763494790286.jpg"
+              src="/images/equipo-consultoria.jpg"
               alt="Reunión de consultoría empresarial Next Level - Equipo profesional trabajando en estrategias"
               fill
               className="object-cover"
