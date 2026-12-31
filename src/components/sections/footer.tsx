@@ -59,7 +59,7 @@ const Footer = () => {
               aria-label={language === 'es' ? 'Ir al inicio' : 'Go to home'}
             >
               <img
-                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/Propiedades_del_Logo__3_-imagenes-1-removebg-preview-1762783899440.png?width=8000&height=8000&resize=contain"
+                src="/images/Propiedades_del_Logo__3_-imagenes-1-removebg-preview-1762783899440.webp"
                 alt="Next Level Logo"
                 className="h-8 w-8 flex-shrink-0 object-contain"
               />

@@ -1,5 +1,13 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Imágenes
+
+El servidor de archivos `slelguoygbfzlpylpxfs.supabase.co` devuelve HTTP 402 al descargar las imágenes originales. Se recuperaron seis imágenes de la caché local de `Businessconsultingnextlevel`, incluido el logo transparente, y se guardaron en `public/images`. El mapa `src/lib/image-sources.json` relaciona las URL originales con esas copias locales. Son versiones optimizadas de la caché, no los originales de máxima resolución.
+
+El componente `src/components/ui/site-image.tsx` usa las copias recuperadas y muestra `public/images/image-fallback.svg` cuando una imagen no se pudo recuperar o falla su carga.
+
+Las URL originales se conservan en las páginas. Para restaurar las fotos, añade los archivos originales a `public/images` y cambia sus rutas, o restablece el servicio de Supabase y elimina la comprobación `unavailableHost` del componente. Las calidades 75 y 85 están habilitadas en `next.config.ts`.
+
 ## Getting Started
  
 First, run the development server:

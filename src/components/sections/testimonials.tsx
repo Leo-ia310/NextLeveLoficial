@@ -5,7 +5,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { useLanguage } from '@/contexts/language-context';
 import { translations } from '@/lib/translations';
-import Image from 'next/image';
+import Image from '@/components/ui/site-image';
 
 const Testimonials = () => {
   const [currentIndex, setCurrentIndex] = useState(0);

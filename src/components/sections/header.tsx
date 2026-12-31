@@ -5,7 +5,7 @@ import { Menu, X, Globe, ChevronDown } from 'lucide-react';
 import { useLanguage } from '@/contexts/language-context';
 import { translations } from '@/lib/translations';
 import Link from 'next/link'; // Importar Link para todos los enlaces
-import Image from 'next/image';
+import Image from '@/components/ui/site-image';
 
 export default function Header() {
   const [isScrolled, setScrolled] = useState(false);
@@ -73,7 +73,7 @@ export default function Header() {
         <Link href="/" className="flex min-w-0 items-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#009299] focus-visible:ring-offset-2 focus-visible:ring-offset-[#041b45] rounded" aria-label="Ir a la página de inicio de Next Level Business Consulting">
           <div className="relative h-14 w-14 flex-shrink-0"> 
             <Image
-              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/Propiedades_del_Logo__3_-imagenes-1-removebg-preview-1762783899440.png"
+              src="/images/Propiedades_del_Logo__3_-imagenes-1-removebg-preview-1762783899440.webp"
               alt="Next Level Business Consulting Logo"
               fill
               className="object-contain"

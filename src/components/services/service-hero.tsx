@@ -2,7 +2,7 @@
 
 import { TrendingUp, DollarSign, Calculator, Settings, Cpu, Target, Code, FileText, Languages } from 'lucide-react';
 import { useLanguage } from '@/contexts/language-context';
-import Image from 'next/image';
+import Image from '@/components/ui/site-image';
 type ServiceType = 'marketing' | 'finance' | 'accounting' | 'operations' | 'technology' | 'strategy' | 'webDevelopment' | 'documentAutomation' | 'translation';
 
 interface ServiceHeroProps {

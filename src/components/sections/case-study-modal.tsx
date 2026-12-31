@@ -1,5 +1,5 @@
 import { X } from 'lucide-react';
-import Image from 'next/image';
+import Image from '@/components/ui/site-image';
 import { useLanguage } from '@/contexts/language-context';
 import { useEffect } from 'react';
 

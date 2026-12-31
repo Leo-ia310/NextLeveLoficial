@@ -25,7 +25,7 @@ const getInitialLanguage = (): Language => {
 };
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(getInitialLanguage);
+  const [language, setLanguageState] = useState<Language>('en');
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
@@ -38,12 +38,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setLanguage(language === 'es' ? 'en' : 'es');
   };
 
-  // Ensure localStorage is set on mount if not already
+  // Match the server on the first render, then apply the browser preference.
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('language', language);
-    }
-  }, [language]);
+    const initialLanguage = getInitialLanguage();
+    setLanguageState(initialLanguage);
+    localStorage.setItem('language', initialLanguage);
+  }, []);
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage }}>
